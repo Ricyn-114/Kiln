@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/brand/kiln/kiln-icon-dark.svg" />
+    <title>Kiln — 品牌图标与 Logo 精修预览</title>
+    <style>
+      :root {
+        --bg: #0a0a0d;
+        --card: #121218;
+        --border: rgba(255, 255, 255, 0.09);
+        --fg: #faf9f5;
+        --muted: #98968f;
+        --ember: #d97757;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background:
+          radial-gradient(ellipse 70% 42% at 50% -10%, rgba(217, 119, 87, 0.16), transparent 62%),
+          var(--bg);
+        color: var(--fg);
+        padding: 40px 24px 80px;
+      }
+      .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+      header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+      .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ember); font-weight: 600; }
+      h1 { margin: 6px 0 6px; font-size: 32px; letter-spacing: -0.03em; }
+      header p { margin: 0; color: var(--muted); font-size: 14px; max-width: 640px; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 20px; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .split { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+      .stage {
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+      .stage.dark { background: #0c0c10; color: #faf9f5; border-right: 1px solid var(--border); }
+      .stage.light { background: #f5f4ed; color: #141413; }
+      .tag { font-size: 11px; opacity: 0.58; letter-spacing: 0.06em; }
+      .sizes { display: flex; align-items: center; gap: 16px; }
+      .wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 600; letter-spacing: -0.03em; }
+      .wordmark small { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ember); letter-spacing: 0.06em; margin-left: -4px; }
+      .info { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+      .info h2 { margin: 0; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+      .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(217, 119, 87, 0.16); color: #f2a07b; font-weight: 500; }
+      .info p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      button, a.btn {
+        cursor: pointer;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--fg);
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        transition: 150ms ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      button:hover, a.btn:hover { background: rgba(217, 119, 87, 0.2); border-color: rgba(217, 119, 87, 0.55); }
+
+      /* Real-world mockups */
+      .section-title { font-size: 14px; font-weight: 600; margin: 0 0 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+      .mock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; }
+      .mock-nav {
+        border-radius: 14px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+      }
+      .mock-nav.dark { background: #101016; color: #faf9f5; }
+      .mock-nav.light { background: #faf9f5; color: #141413; border-color: #e5e2d7; }
+      .mock-links { display: flex; gap: 16px; font-size: 12.5px; opacity: 0.72; }
+      .mock-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 10px 10px 0 0;
+        font-size: 12px;
+        background: #1a1a22;
+        border: 1px solid var(--border);
+        border-bottom: none;
+      }
+      .assets-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        align-items: center;
+        justify-content: space-between;
+      }
+      @media (max-width: 560px) {
+        .grid, .mock-grid { grid-template-columns: 1fr; }
+        .split { grid-template-columns: 1fr; }
+        .stage.dark { border-right: none; border-bottom: 1px solid var(--border); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <div class="eyebrow">Brand Identity · 精修定稿</div>
+          <h1>Kiln 品牌图标与 Logo</h1>
+          <p>围绕「窑拱 + 弧边星芒火芯」做了 4 版精细几何打磨：推荐 <strong>A 精雕火光版</strong> 做主 App 图标 / Favicon，搭配 <strong>D 透明纯符号版</strong> 放在顶栏和文档里。</p>
+        </div>
+        <div class="mock-tab">
+          <img src="/brand/kiln/kiln-icon-dark.svg" width="16" height="16" alt="" />
+          <span>Kiln — 设计系统与组件库</span>
+        </div>
+      </header>
+
+      <div class="grid" id="grid"></div>
+
+      <div>
+        <div class="section-title">真实顶栏上屏效果（深邃暗色 vs Claude 浅色）</div>
+        <div class="mock-grid">
+          <div class="mock-nav dark">
+            <img src="/brand/kiln/kiln-wordmark-dark.svg" height="32" alt="Kiln Dark" />
+            <div class="mock-links"><span>主题库</span><span>工作台</span><span>UI 组件</span><span>动效</span></div>
+          </div>
+          <div class="mock-nav light">
+            <img src="/brand/kiln/kiln-wordmark-light.svg" height="32" alt="Kiln Light" />
+            <div class="mock-links"><span>主题库</span><span>工作台</span><span>UI 组件</span><span>动效</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="assets-bar">
+        <div style="font-size:13px;color:var(--muted)">
+          已生成正式 SVG 文件在 <code style="color:var(--fg)">public/brand/kiln/</code>，可直接下载发给 GPT 或替换项目 Favicon：
+        </div>
+        <div class="actions" style="margin:0">
+          <a class="btn" href="/brand/kiln/kiln-icon-dark.svg" download>下载暗色图标</a>
+          <a class="btn" href="/brand/kiln/kiln-icon-light.svg" download>下载浅色图标</a>
+          <a class="btn" href="/brand/kiln/kiln-mark.svg" download>下载透明纯符号</a>
+          <a class="btn" href="/brand/kiln/kiln-wordmark-dark.svg" download>下载暗色横版 Logo</a>
+          <a class="btn" href="/brand/kiln/kiln-wordmark-light.svg" download>下载浅色横版 Logo</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const variants = [
+        {
+          id: "a",
+          badge: "推荐主标",
+          title: "A · 精雕窑光版（Ember Arch）",
+          desc: "把原先的直线菱形修成带光学内凹弧度的星芒火芯，底部加一条克制的炉台基准线，内部带微妙暖火径向光晕。16px 到 128px 都很耐看。",
+          darkSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="a-bg-d" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1C1B1A"/><stop offset="100%" stop-color="#0E0E10"/></linearGradient><radialGradient id="a-em-d" cx="32" cy="40" r="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#D97757" stop-opacity="0.34"/><stop offset="100%" stop-color="#D97757" stop-opacity="0"/></radialGradient><linearGradient id="a-fl-d" x1="32" y1="26" x2="32" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F2A07B"/><stop offset="55%" stop-color="#D97757"/><stop offset="100%" stop-color="#B85332"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#a-bg-d)" stroke="rgba(250,249,245,0.15)" stroke-width="2"/><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#a-em-d)"/><path d="M16 48V30C16 21.163 23.163 14 32 14C40.837 14 48 21.163 48 30V48" stroke="#FAF9F5" stroke-width="4.2" stroke-linecap="round"/><path d="M13 48H51" stroke="#FAF9F5" stroke-opacity="0.28" stroke-width="2.4" stroke-linecap="round"/><path d="M32 25.5C33.8 31 36.2 33.4 40 36.5C36.2 39.6 33.8 42 32 47.5C30.2 42 27.8 39.6 24 36.5C27.8 33.4 30.2 31 32 25.5Z" fill="url(#a-fl-d)"/></svg>`,
+          lightSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="a-bg-l" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDFCF9"/><stop offset="100%" stop-color="#F2F0E6"/></linearGradient><radialGradient id="a-em-l" cx="32" cy="40" r="18" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#C96442" stop-opacity="0.18"/><stop offset="100%" stop-color="#C96442" stop-opacity="0"/></radialGradient><linearGradient id="a-fl-l" x1="32" y1="26" x2="32" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E07D5A"/><stop offset="60%" stop-color="#C96442"/><stop offset="100%" stop-color="#A64B2C"/></linearGradient></defs><rect x="1" y="1" width="62" height="62" rx="15" fill="url(#a-bg-l)" stroke="#DEDAD0" stroke-width="2"/><rect x="2" y="2" width="60" height="60" rx="14" fill="url(#a-em-l)"/><path d="M16 48V30C16 21.163 23.163 14 32 14C40.837 14 48 21.163 48 30V48" stroke="#141413" stroke-width="4.2" stroke-linecap="round"/><path d="M13 48H51" stroke="#141413" stroke-opacity="0.22" stroke-width="2.4" stroke-linecap="round"/><path d="M32 25.5C33.8 31 36.2 33.4 40 36.5C36.2 39.6 33.8 42 32 47.5C30.2 42 27.8 39.6 24 36.5C27.8 33.4 30.2 31 32 25.5Z" fill="url(#a-fl-l)"/></svg>`,
+        },
+        {
+          id: "b",
+          badge: "高辨识块面",
+          title: "B · 负空间印章版（Monolith Stamp）",
+          desc: "厚实的实心窑体块面 + 负空间拱门镂空 + 陶土橙火芯，像工坊印章一样稳重，小尺寸辨识度最高。",
+          darkSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="15" fill="#121215" stroke="rgba(250,249,245,0.14)" stroke-width="2"/><path fill-rule="evenodd" clip-rule="evenodd" d="M15 31C15 21.611 22.611 14 32 14C41.389 14 49 21.611 49 31V49H39.5V33C39.5 28.858 36.142 25.5 32 25.5C27.858 25.5 24.5 28.858 24.5 33V49H15V31Z" fill="#FAF9F5"/><circle cx="32" cy="40.5" r="5" fill="#D97757"/></svg>`,
+          lightSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="15" fill="#FAF9F5" stroke="#DEDAD0" stroke-width="2"/><path fill-rule="evenodd" clip-rule="evenodd" d="M15 31C15 21.611 22.611 14 32 14C41.389 14 49 21.611 49 31V49H39.5V33C39.5 28.858 36.142 25.5 32 25.5C27.858 25.5 24.5 28.858 24.5 33V49H15V31Z" fill="#141413"/><circle cx="32" cy="40.5" r="5" fill="#C96442"/></svg>`,
+        },
+        {
+          id: "c",
+          badge: "双层叠影",
+          title: "C · 双拱层级版（Layered Kiln）",
+          desc: "内外双层窑拱呼应「设计系统多主题/多层级」概念，视觉上更有建筑精密感。",
+          darkSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="15" fill="#111116" stroke="rgba(250,249,245,0.14)" stroke-width="2"/><path d="M14 48V30C14 20.059 22.059 12 32 12C41.941 12 50 20.059 50 30V48" stroke="#FAF9F5" stroke-opacity="0.32" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 48V31.5C20.5 25.149 25.649 20 32 20C38.351 20 43.5 25.149 43.5 31.5V48" stroke="#FAF9F5" stroke-width="3.6" stroke-linecap="round"/><path d="M32 30.5L36.5 38.5L32 46.5L27.5 38.5L32 30.5Z" fill="#D97757"/></svg>`,
+          lightSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="15" fill="#FAF9F5" stroke="#DEDAD0" stroke-width="2"/><path d="M14 48V30C14 20.059 22.059 12 32 12C41.941 12 50 20.059 50 30V48" stroke="#141413" stroke-opacity="0.25" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 48V31.5C20.5 25.149 25.649 20 32 20C38.351 20 43.5 25.149 43.5 31.5V48" stroke="#141413" stroke-width="3.6" stroke-linecap="round"/><path d="M32 30.5L36.5 38.5L32 46.5L27.5 38.5L32 30.5Z" fill="#C96442"/></svg>`,
+        },
+        {
+          id: "d",
+          badge: "无底框通用",
+          title: "D · 透明纯符号版（Glyph Mark）",
+          desc: "去掉外框，使用 currentColor 跟随文字颜色，专门放在导航栏文字旁、页脚、README 和文档徽章里。",
+          darkSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><path d="M7 25.5V15C7 10.029 11.029 6 16 6C20.971 6 25 10.029 25 15V25.5" stroke="#FAF9F5" stroke-width="2.4" stroke-linecap="round"/><path d="M5 25.5H27" stroke="#FAF9F5" stroke-opacity="0.28" stroke-width="1.6" stroke-linecap="round"/><path d="M16 12.2C17.1 15.6 18.5 17 20.8 18.8C18.5 20.6 17.1 22 16 25.4C14.9 22 13.5 20.6 11.2 18.8C13.5 17 14.9 15.6 16 12.2Z" fill="#D97757"/></svg>`,
+          lightSvg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><path d="M7 25.5V15C7 10.029 11.029 6 16 6C20.971 6 25 10.029 25 15V25.5" stroke="#141413" stroke-width="2.4" stroke-linecap="round"/><path d="M5 25.5H27" stroke="#141413" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/><path d="M16 12.2C17.1 15.6 18.5 17 20.8 18.8C18.5 20.6 17.1 22 16 25.4C14.9 22 13.5 20.6 11.2 18.8C13.5 17 14.9 15.6 16 12.2Z" fill="#C96442"/></svg>`,
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      variants.forEach((v) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="split">
+            <div class="stage dark">
+              <span class="tag">深邃暗色</span>
+              <div class="sizes">
+                <span style="width:60px;height:60px;display:inline-block">${v.darkSvg}</span>
+                <span style="width:30px;height:30px;display:inline-block">${v.darkSvg}</span>
+                <span style="width:18px;height:18px;display:inline-block">${v.darkSvg}</span>
+              </div>
+              <div class="wordmark">
+                <span style="width:28px;height:28px;display:inline-block">${v.darkSvg}</span>
+                <span>Kiln</span>
+                <small>UI</small>
+              </div>
+            </div>
+            <div class="stage light">
+              <span class="tag">Claude 浅色</span>
+              <div class="sizes">
+                <span style="width:60px;height:60px;display:inline-block">${v.lightSvg}</span>
+                <span style="width:30px;height:30px;display:inline-block">${v.lightSvg}</span>
+                <span style="width:18px;height:18px;display:inline-block">${v.lightSvg}</span>
+              </div>
+              <div class="wordmark">
+                <span style="width:28px;height:28px;display:inline-block">${v.lightSvg}</span>
+                <span>Kiln</span>
+                <small>UI</small>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <h2>${v.title} <span class="pill">${v.badge}</span></h2>
+            <p>${v.desc}</p>
+            <div class="actions">
+              <button data-copy="dark">复制暗色 SVG</button>
+              <button data-copy="light">复制浅色 SVG</button>
+            </div>
+          </div>
+        `;
+        card.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const svg = btn.dataset.copy === "dark" ? v.darkSvg : v.lightSvg;
+            await navigator.clipboard.writeText(svg);
+            const orig = btn.textContent;
+            btn.textContent = "已复制 ✓";
+            setTimeout(() => (btn.textContent = orig), 1500);
+          });
+        });
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>

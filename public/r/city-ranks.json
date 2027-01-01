@@ -1,0 +1,40 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "city-ranks",
+  "type": "registry:ui",
+  "title": "City Index",
+  "description": "Sort cities by audience, change or name, with volume bars.",
+  "dependencies": [
+    "@tanstack/react-table@8.21.3",
+    "motion"
+  ],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/collection/city-ranks.tsx",
+      "target": "components/ui/city-ranks.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { getCoreRowModel, getSortedRowModel, useReactTable, type SortingState } from \"@tanstack/react-table\";\nimport { motion, MotionConfig } from \"motion/react\";\n\nconst cities = [\n  {name:\"Tokyo\",visits:3240,change:12.3},\n  {name:\"Paris\",visits:2655,change:-3.7},\n  {name:\"London\",visits:2146,change:5.6},\n  {name:\"Taipei\",visits:1820,change:16.7},\n  {name:\"Berlin\",visits:961,change:-1.4},\n];\nconst columns = [\"name\",\"visits\",\"change\"].map((id,index) => ({\n  id, accessorKey:id, header:[\"City\",\"Visits\",\"Change\"][index], sortDescFirst:index!==0,\n}));\n\nexport interface CityRanksProps {\n  lang?: string;\n  accent?: string;\n  rows?: typeof cities;\n}\n\nexport function CityRanks({ accent = \"#245cba\", rows=cities }: CityRanksProps) {\n  const [sorting,onSortingChange]=React.useState<SortingState>([{id:\"visits\",desc:true}]);\n  const table = useReactTable({\n    data:rows, columns, state:{sorting}, onSortingChange, getCoreRowModel:getCoreRowModel(),\n    getSortedRowModel:getSortedRowModel(), enableSortingRemoval:false, enableMultiSort:false,\n  });\n  const max=Math.max(1,...rows.map(r=>r.visits));\n  return <section className=\"city-ranks\">\n    <style>{`\n      .city-ranks { container-type:inline-size; isolation:isolate; position:relative; width:100%; height:100%; aspect-ratio:1.5; overflow:hidden; font:500 1rem/1.2 \"Inter Variable\",sans-serif; }\n      .city-ranks * { box-sizing:border-box; }\n      .city-ranks :where(button) { background:none; font:inherit; color:inherit; border:0; padding:0; text-align:inherit; cursor:pointer; }\n.city-ranks button:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }\n      .city-ranks { background:#f1f4f9; color:#192034; }\n      .city-ranks .rank-table { margin:4cqw auto; width:89%; max-height:59cqw; overflow:auto; font-size:3.9cqw; font-variant-numeric:tabular-nums; }\n      .city-ranks [role=row] { height:9.62cqw; display:grid; grid-template-columns:48% 25% 27%; text-align:right; align-items:center; }\n      .city-ranks [role=columnheader] { font-size:3.55cqw; color:#566277; }\n      .city-ranks [role=row]>:first-child { text-align:left; }\n      .city-ranks [role=cell]:first-child { isolation:isolate; position:relative; line-height:7.55cqw; padding-left:2.2cqw; }\n      .city-ranks i { position:absolute; inset:0; z-index:-1; border-left:3px solid; border-radius:1cqw; }\n      @media (prefers-reduced-motion:reduce) { .city-ranks * { transition:none!important; animation:none!important; } }\n    `}</style>\n    <MotionConfig reducedMotion=\"user\">\n      <div className=\"rank-table\" role=\"table\" aria-label=\"Visits by city\">\n        <div role=\"row\">{table.getFlatHeaders().map(({column})=>{\n          const sorted = column.getIsSorted();\n          return <div role=\"columnheader\" key={column.id}\n            aria-sort={!sorted?\"none\":sorted===\"asc\"?\"ascending\":\"descending\"}>\n            <button type=\"button\" onClick={column.getToggleSortingHandler()}>\n              {String(column.columnDef.header)}{sorted===\"asc\"?\" ↑\":sorted===\"desc\"?\" ↓\":\"\"}\n            </button>\n          </div>;\n        })}</div>\n        {table.getRowModel().rows.map(({original:{name,visits,change}})=><motion.div role=\"row\" layout=\"position\" key={name} transition={{duration:.26}}>\n          <span role=\"cell\"><i style={{width:100*visits/max+\"%\",background:\"color-mix(in srgb,\"+accent+\" 14%,transparent)\",borderColor:accent}}/>{name}</span>\n          <span role=\"cell\">{visits.toLocaleString(\"en-US\")}</span>\n          <span role=\"cell\" style={{color:change<0?\"#ad4228\":\"#117864\"}}>{change>0?\"+\":\"\"}{change}%</span>\n        </motion.div>)}\n      </div>\n    </MotionConfig>\n  </section>;\n}\n\nexport default CityRanks;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { CityRanks } from \"@/components/ui/city-ranks\";\n\nexport default function Example() {\n  return (\n    <CityRanks accent={\"#245cba\"} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "TanStack Table",
+        "url": "https://tanstack.com/table/latest/docs/framework/react/examples/sorting",
+        "relation": "uses",
+        "license": "MIT"
+      },
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react-layout-animations",
+        "relation": "uses",
+        "license": "MIT"
+      }
+    ]
+  }
+}

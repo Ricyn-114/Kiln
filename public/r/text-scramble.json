@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-scramble",
+  "type": "registry:component",
+  "title": "Text Scramble",
+  "description": "Monospace character decode effect triggered on mount or pointer hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/text-scramble.tsx",
+      "target": "components/motion/text-scramble.tsx",
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nconst GLYPHS = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*\";\n\nexport interface TextScrambleProps {\n  text: string;\n  speed?: number;\n  triggerOnHover?: boolean;\n  className?: string;\n}\n\nexport function TextScramble({ text, speed = 28, triggerOnHover = true, className }: TextScrambleProps) {\n  const reduced = useReducedMotion();\n  const [out, setOut] = React.useState(text);\n  const timer = React.useRef<number | null>(null);\n\n  const run = React.useCallback(() => {\n    if (reduced) {\n      setOut(text);\n      return;\n    }\n    if (timer.current) window.clearInterval(timer.current);\n    let step = 0;\n    timer.current = window.setInterval(() => {\n      setOut(\n        text\n          .split(\"\")\n          .map((ch, idx) => {\n            if (ch === \" \") return \" \";\n            if (idx < step) return ch;\n            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n          })\n          .join(\"\"),\n      );\n      step += 0.5;\n      if (step >= text.length) {\n        if (timer.current) window.clearInterval(timer.current);\n        setOut(text);\n      }\n    }, speed);\n  }, [text, speed, reduced]);\n\n  React.useEffect(() => {\n    run();\n    return () => {\n      if (timer.current) window.clearInterval(timer.current);\n    };\n  }, [run]);\n\n  return (\n    <span\n      onPointerEnter={triggerOnHover ? run : undefined}\n      className={cn(\"font-mono\", triggerOnHover && \"cursor-pointer\", className)}\n    >\n      {out}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { TextScramble } from \"@/components/motion/text-scramble\";\n\nexport default function Example() {\n  return (\n    <TextScramble text={\"AMSTERDAM\"} speed={28} />\n  );\n}\n",
+    "assets": [],
+    "credits": []
+  }
+}

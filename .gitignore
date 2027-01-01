@@ -1,0 +1,11 @@
+node_modules
+dist
+exports
+archive
+*.local
+.DS_Store
+*.log
+*.tsbuildinfo
+node_modules/.tmp
+.vscode
+.idea

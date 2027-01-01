@@ -1,0 +1,1704 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kiln",
+  "homepage": "http://127.0.0.1:5276",
+  "items": [
+    {
+      "name": "use-reduced-motion",
+      "kind": "hook",
+      "type": "registry:hook",
+      "title": "useReducedMotion",
+      "category": "Foundation",
+      "description": "Watches the OS and app preference for reduced animation.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "exports": [
+        "useReducedMotion"
+      ],
+      "tags": [],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/use-reduced-motion.json"
+    },
+    {
+      "name": "utils",
+      "kind": "lib",
+      "type": "registry:lib",
+      "title": "cn()",
+      "category": "Foundation",
+      "description": "Class name helper that merges Tailwind classes without conflicts (clsx + tailwind-merge). Same signature as shadcn/ui.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "cn"
+      ],
+      "tags": [],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/utils.json"
+    },
+    {
+      "name": "strata-css",
+      "kind": "style",
+      "type": "registry:style",
+      "title": "strata.css",
+      "category": "Foundation",
+      "description": "Tailwind v4 base layer: registers token namespaces, disables the default palette, re-derives mixed colors per theme scope and adds the edge / heading / eyebrow / material / transition-ui / focus-ring utilities.",
+      "dependencies": [
+        "tailwindcss"
+      ],
+      "registryDependencies": [],
+      "exports": [],
+      "tags": [],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/strata-css.json"
+    },
+    {
+      "name": "tokens",
+      "kind": "lib",
+      "type": "registry:lib",
+      "title": "Token engine",
+      "category": "Foundation",
+      "description": "Theme model, the 10 built-in themes, and functions that turn a ThemeConfig into CSS variables, DTCG tokens JSON, shadcn CSS, Tailwind CSS and DESIGN.md. Use it for runtime theming or build-time export.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "exports": [
+        "themes",
+        "themeToCss",
+        "themeToVars",
+        "applyThemeVars",
+        "themeToTokens",
+        "themeToDesignMd",
+        "themeToShadcnCss"
+      ],
+      "tags": [],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/tokens.json"
+    },
+    {
+      "name": "courier-sidebar",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Courier Sidebar",
+      "category": "Navigation",
+      "description": "Collapse the mailbox rail, star a message and find it in Starred.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "CourierSidebar"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "侧栏",
+        "收件箱",
+        "邮件",
+        "折叠",
+        "sidebar",
+        "inbox",
+        "mail"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "shadcn/ui · Sidebar",
+          "url": "https://ui.shadcn.com/docs/components/base/sidebar",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/courier-sidebar.json"
+    },
+    {
+      "name": "trail-tabs",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Trail Tabs",
+      "category": "Navigation",
+      "description": "Switch activities with the arrow keys. Each active icon expands as the route draws.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "TrailTabs"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "标签页",
+        "伸缩",
+        "图标",
+        "路线",
+        "运动",
+        "tabs",
+        "expandable",
+        "activity",
+        "route"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Blacknest · Expandable Tabs",
+          "url": "https://blacknest.dev/motion/c/navigation/expandable-tabs",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/trail-tabs.json"
+    },
+    {
+      "name": "foundry-menu",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Foundry Menu",
+      "category": "Navigation",
+      "description": "Browse font families across three categories, preview glyphs and open the selected specimen.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "FoundryMenu"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "多栏菜单",
+        "下拉导航",
+        "分类",
+        "字体",
+        "mega menu",
+        "dropdown",
+        "font"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Radix · Navigation Menu",
+          "url": "https://www.radix-ui.com/primitives/docs/components/navigation-menu",
+          "relation": "inspired",
+          "license": "Reference"
+        },
+        {
+          "name": "Grilli Type · Font collections",
+          "url": "https://www.grillitype.com/",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/foundry-menu.json"
+    },
+    {
+      "name": "metro-strip",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Metro Strip",
+      "category": "Navigation",
+      "description": "Drag the line, pick a stop or use arrow keys to inspect its connections.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "MetroStrip"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "拖动",
+        "站点",
+        "地铁",
+        "站牌",
+        "步骤",
+        "滑动",
+        "metro",
+        "stepper",
+        "rail",
+        "drag"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Tokyo Metro · Station numbering",
+          "url": "https://www.tokyometro.jp/en/subwaymap/index.html",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/metro-strip.json"
+    },
+    {
+      "name": "file-drop",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Drop Tray",
+      "category": "Inputs",
+      "description": "Choose or drop files with size limits, deduplication and removal. Nothing is uploaded.",
+      "dependencies": [
+        "react-dropzone@14.3.8",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "FileDrop"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "文件上传",
+        "附件",
+        "拖放",
+        "上传区",
+        "拖拽",
+        "文件选择",
+        "file",
+        "drag",
+        "upload",
+        "dropzone"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "React Dropzone",
+          "url": "https://github.com/react-dropzone/react-dropzone",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/file-drop.json"
+    },
+    {
+      "name": "price-range",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Price Range",
+      "category": "Inputs",
+      "description": "A two-thumb price filter with a live histogram and matching count.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "PriceRange"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "价格区间",
+        "双滑块",
+        "范围筛选",
+        "价格",
+        "电商",
+        "民宿",
+        "柱状图",
+        "直方图",
+        "slider",
+        "filter",
+        "range"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Radix · Slider",
+          "url": "https://www.radix-ui.com/primitives/docs/components/slider",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/price-range.json"
+    },
+    {
+      "name": "elevation",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Elevation",
+      "category": "Cards",
+      "description": "Inspect a route profile and pin a reading with a click or the arrow keys.",
+      "dependencies": [
+        "d3-shape@3.2.0",
+        "@types/d3-shape@3.1.7",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "Elevation"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "面积图",
+        "曲线",
+        "图表",
+        "距离",
+        "数据",
+        "趋势",
+        "路线",
+        "悬停",
+        "折线图",
+        "chart",
+        "graph"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "D3 Shape",
+          "url": "https://d3js.org/d3-shape/area",
+          "relation": "uses",
+          "license": "ISC"
+        }
+      ],
+      "url": "/r/elevation.json"
+    },
+    {
+      "name": "wind-field",
+      "kind": "background",
+      "type": "registry:component",
+      "title": "Wind Field",
+      "category": "Interactive",
+      "description": "A field of short strokes that turns with the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "WindField"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "纹理",
+        "旋涡",
+        "鼠标",
+        "指针",
+        "矢量场",
+        "网格",
+        "canvas",
+        "cursor"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/wind-field.json"
+    },
+    {
+      "name": "print-orbit",
+      "kind": "background",
+      "type": "registry:component",
+      "title": "Halftone Orbit",
+      "category": "Interactive",
+      "description": "Rotate a halftone torus, adjusting paper, dot pitch and ink.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "PrintOrbit"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "网点",
+        "旋转",
+        "印刷",
+        "波普",
+        "圆环",
+        "纹理",
+        "立体",
+        "canvas",
+        "3d",
+        "dither"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/print-orbit.json"
+    },
+    {
+      "name": "split-bill",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Split Bill",
+      "category": "Inputs",
+      "description": "Edit the total and see each person's share.",
+      "dependencies": [
+        "@number-flow/react@0.6.2",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "SplitBill"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "分账",
+        "价格",
+        "计算器",
+        "数字滚动",
+        "金额",
+        "counter"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "NumberFlow",
+          "url": "https://github.com/barvian/number-flow",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/split-bill.json"
+    },
+    {
+      "name": "split-view",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Split View",
+      "category": "Navigation",
+      "description": "Resize two panels and switch the split orientation.",
+      "dependencies": [
+        "react-resizable-panels@4.28.2",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "SplitView"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "编辑器",
+        "分屏",
+        "布局",
+        "工作台",
+        "resizable",
+        "layout",
+        "panel"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "React Resizable Panels",
+          "url": "https://github.com/bvaughn/react-resizable-panels",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/split-view.json"
+    },
+    {
+      "name": "glyph-bank",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Glyph Bank",
+      "category": "Lists",
+      "description": "Search and copy a symbol with the keyboard or pointer.",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "GlyphBank"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "字符",
+        "特殊符号",
+        "快捷键",
+        "复制",
+        "搜索",
+        "字形",
+        "symbol",
+        "copy"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "cmdk",
+          "url": "https://github.com/dip/cmdk",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/glyph-bank.json"
+    },
+    {
+      "name": "talk-times",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "On Stage",
+      "category": "Lists",
+      "description": "Expand a session and save it to a local agenda.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "TalkTimes"
+      ],
+      "tags": [
+        "会议",
+        "时间表",
+        "手风琴",
+        "议程"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Radix · Accordion",
+          "url": "https://www.radix-ui.com/primitives/docs/components/accordion",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/talk-times.json"
+    },
+    {
+      "name": "type-list",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Type Case",
+      "category": "Lists",
+      "description": "Edit the specimen and compare typefaces with arrow keys.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "TypeList"
+      ],
+      "tags": [
+        "字体",
+        "字样",
+        "排版",
+        "字体选择"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "React Bits · Animated List",
+          "url": "https://www.reactbits.dev/components/animated-list",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/type-list.json"
+    },
+    {
+      "name": "city-ranks",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "City Index",
+      "category": "Lists",
+      "description": "Sort cities by audience, change or name, with volume bars.",
+      "dependencies": [
+        "@tanstack/react-table@8.21.3",
+        "motion"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "CityRanks"
+      ],
+      "tags": [
+        "表格",
+        "排名",
+        "数据",
+        "统计",
+        "条形图"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "TanStack Table",
+          "url": "https://tanstack.com/table/latest/docs/framework/react/examples/sorting",
+          "relation": "uses",
+          "license": "MIT"
+        },
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react-layout-animations",
+          "relation": "uses",
+          "license": "MIT"
+        }
+      ],
+      "url": "/r/city-ranks.json"
+    },
+    {
+      "name": "reed-glass",
+      "kind": "background",
+      "type": "registry:component",
+      "title": "Reeded Glass",
+      "category": "Grids & Textures",
+      "description": "Fluted image strips with a movable clear area.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "ReedGlass"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "折射",
+        "玻璃",
+        "长虹",
+        "磨砂",
+        "波纹"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Paper · Fluted Glass",
+          "url": "https://shaders.paper.design/fluted-glass",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/reed-glass.json"
+    },
+    {
+      "name": "dusk-print",
+      "kind": "background",
+      "type": "registry:component",
+      "title": "Afterglow",
+      "category": "Gradients",
+      "description": "A grainy sunset with a pointer-driven focal point.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "DuskPrint"
+      ],
+      "tags": [
+        "渐变",
+        "噪点",
+        "暮色",
+        "夕阳",
+        "颗粒"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Paper · Grain Gradient",
+          "url": "https://shaders.paper.design/grain-gradient",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/dusk-print.json"
+    },
+    {
+      "name": "silk-lines",
+      "kind": "background",
+      "type": "registry:component",
+      "title": "Contour",
+      "category": "Grids & Textures",
+      "description": "A field of layered vector curves that bends around the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "SilkLines"
+      ],
+      "tags": [
+        "波浪",
+        "纹理",
+        "丝绸",
+        "线条"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Paper · Waves",
+          "url": "https://shaders.paper.design/waves",
+          "relation": "inspired",
+          "license": "Reference"
+        }
+      ],
+      "url": "/r/silk-lines.json"
+    },
+    {
+      "name": "cover-reel",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Cover carousel",
+      "category": "Cards",
+      "description": "A draggable cover gallery with keyboard support, captions and direct slide selection.",
+      "dependencies": [
+        "embla-carousel-react@8.6.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "CoverReel"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "轮播",
+        "相册",
+        "摄影",
+        "背景",
+        "大图",
+        "横滑",
+        "封面",
+        "banner",
+        "slider",
+        "carousel",
+        "swipe",
+        "portfolio"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Embla Carousel",
+          "url": "https://github.com/davidjerleke/embla-carousel",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/cover-reel.json"
+    },
+    {
+      "name": "focus-timer",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Focus timer",
+      "category": "Cards",
+      "description": "A pausable countdown with a draggable dial, accessible controls and a completion callback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "FocusTimer"
+      ],
+      "tags": [
+        "拟物",
+        "旋钮",
+        "计时器",
+        "倒计时",
+        "番茄钟",
+        "播放",
+        "暂停",
+        "pomodoro",
+        "skeuomorphic",
+        "clock"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/focus-timer.json"
+    },
+    {
+      "name": "project-menu",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Folder navigation",
+      "category": "Navigation",
+      "description": "A compact navigation bar that expands the current label and previews each folder.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "ProjectMenu"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "导航",
+        "文件夹",
+        "分类",
+        "侧边",
+        "项目",
+        "标签",
+        "工具栏",
+        "文件管理",
+        "选项卡",
+        "menu",
+        "tabs",
+        "dock"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/project-menu.json"
+    },
+    {
+      "name": "image-compare",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Image comparison",
+      "category": "Cards",
+      "description": "Drag to compare two images or see a monochrome interpretation of a single image.",
+      "dependencies": [
+        "react-compare-slider@3.1.0"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "ImageCompare"
+      ],
+      "tags": [
+        "新到",
+        "new arrivals",
+        "图片对比",
+        "作品",
+        "前后",
+        "图像",
+        "滑动",
+        "黑白",
+        "手表",
+        "蓝图",
+        "compare",
+        "slider",
+        "image",
+        "before",
+        "after"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "React Compare Slider",
+          "url": "https://github.com/nerdyman/react-compare-slider",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/image-compare.json"
+    },
+    {
+      "name": "product-card",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Product options",
+      "category": "Cards",
+      "description": "Switch finishes and add items to a bag. Use your own photos or toggle the illustrated lamp.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "ProductCard",
+        "TableLamp"
+      ],
+      "tags": [
+        "电商",
+        "购物车",
+        "灯",
+        "商品详情",
+        "颜色",
+        "购物袋",
+        "卡片",
+        "产品",
+        "商品展示",
+        "shop",
+        "cart",
+        "product",
+        "options",
+        "ecommerce"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/product-card.json"
+    },
+    {
+      "name": "range-calendar",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Date range",
+      "category": "Inputs",
+      "description": "Choose two dates across months with a configurable earliest day.",
+      "dependencies": [
+        "react-day-picker@9.11.1",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "RangeCalendar"
+      ],
+      "tags": [
+        "日期时间",
+        "范围",
+        "选择器",
+        "日历",
+        "周",
+        "预订",
+        "假期",
+        "date",
+        "picker",
+        "range",
+        "booking"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "React DayPicker",
+          "url": "https://github.com/gpbl/react-day-picker",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/range-calendar.json"
+    },
+    {
+      "name": "event-ticket",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Event ticket",
+      "category": "Cards",
+      "description": "A perforated event ticket with a reversible RSVP stamp and a callback for your own calendar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "EventTicket"
+      ],
+      "tags": [
+        "演出",
+        "展览",
+        "海报",
+        "活动",
+        "门票",
+        "日程",
+        "报名",
+        "印章",
+        "ticket",
+        "event",
+        "schedule",
+        "design"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/event-ticket.json"
+    },
+    {
+      "name": "palette-book",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Palette editor",
+      "category": "Cards",
+      "description": "Edit individual swatches with a picker and copy one hex value or a whole palette.",
+      "dependencies": [
+        "react-colorful@5.6.1",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "PaletteBook"
+      ],
+      "tags": [
+        "色板",
+        "颜色",
+        "取色",
+        "调色",
+        "色相",
+        "色卡",
+        "hex",
+        "color",
+        "picker",
+        "palette",
+        "designer"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "React Colorful",
+          "url": "https://github.com/omgovich/react-colorful",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/palette-book.json"
+    },
+    {
+      "name": "book-shelf",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Book shelf",
+      "category": "Cards",
+      "description": "A row of spines opens into a cover gallery for books, issues and portfolios.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "BookShelf"
+      ],
+      "tags": [
+        "书架",
+        "阅读",
+        "书单",
+        "画册",
+        "封面",
+        "作品卡片",
+        "book",
+        "shelf",
+        "spine",
+        "gallery"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/book-shelf.json"
+    },
+    {
+      "name": "code-input",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Code input",
+      "category": "Inputs",
+      "description": "Four or six digit input with paste, keyboard editing and an optional error message.",
+      "dependencies": [
+        "input-otp@1.4.2"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "CodeInput"
+      ],
+      "tags": [
+        "验证码",
+        "口令",
+        "登录",
+        "输入框",
+        "六位",
+        "OTP",
+        "digits",
+        "pin",
+        "code",
+        "form",
+        "login"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [
+        {
+          "name": "Input OTP",
+          "url": "https://github.com/guilhermerodz/input-otp",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/code-input.json"
+    },
+    {
+      "name": "activity-card",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Weekly activity",
+      "category": "Cards",
+      "description": "A segmented bar chart with weekly totals, hover previews and day selection.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "strata-css"
+      ],
+      "exports": [
+        "ActivityCard"
+      ],
+      "tags": [
+        "统计",
+        "图表",
+        "时长",
+        "柱状图",
+        "数据",
+        "看板",
+        "阅读",
+        "趋势",
+        "每周",
+        "可视化",
+        "bar",
+        "chart",
+        "analytics",
+        "activity",
+        "week",
+        "stats"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/activity-card.json"
+    },
+    {
+      "name": "switch",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Switch",
+      "category": "Inputs",
+      "description": "Binary toggle switch for immediate on/off preferences in settings and toolbars.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "strata-css"
+      ],
+      "exports": [
+        "Switch"
+      ],
+      "tags": [
+        "toggle",
+        "boolean",
+        "settings"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Radix UI",
+          "url": "https://www.radix-ui.com/primitives",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/switch.json"
+    },
+    {
+      "name": "slider",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Slider",
+      "category": "Inputs",
+      "description": "Single or dual-thumb range slider for continuous values like opacity, radius, volume or price ranges.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils",
+        "strata-css"
+      ],
+      "exports": [
+        "Slider"
+      ],
+      "tags": [
+        "range",
+        "scrub",
+        "form"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Radix UI",
+          "url": "https://www.radix-ui.com/primitives",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/slider.json"
+    },
+    {
+      "name": "progress",
+      "kind": "ui",
+      "type": "registry:ui",
+      "title": "Progress",
+      "category": "Cards",
+      "description": "Linear progress bar (determinate or indeterminate) and circular ProgressRing indicator.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "strata-css"
+      ],
+      "exports": [
+        "Progress",
+        "ProgressRing"
+      ],
+      "tags": [
+        "loading",
+        "meter",
+        "ring",
+        "feedback",
+        "反馈"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/progress.json"
+    },
+    {
+      "name": "tilt-card",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "3D Tilt Card",
+      "category": "Pointer",
+      "description": "Perspective-tilting card with spring damping and optional specular glare sheen.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "TiltCard"
+      ],
+      "tags": [
+        "3d",
+        "hover",
+        "card"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/tilt-card.json"
+    },
+    {
+      "name": "spotlight-card",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Spotlight Card",
+      "category": "Pointer",
+      "description": "Feature card that casts a soft accent light pool following the pointer.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "SpotlightCard"
+      ],
+      "tags": [
+        "hover",
+        "light",
+        "card"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/spotlight-card.json"
+    },
+    {
+      "name": "spring-press",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Spring Press",
+      "category": "Micro-interactions",
+      "description": "Tactile hover lift and springy tap compression for cards, tiles and icon actions.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "SpringPress"
+      ],
+      "tags": [
+        "tap",
+        "click",
+        "spring"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/spring-press.json"
+    },
+    {
+      "name": "layout-tabs",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Sliding Layout Tabs",
+      "category": "Layout",
+      "description": "Shared-element spring pill indicator (`layoutId`) that glides smoothly between active tabs.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "LayoutTabs"
+      ],
+      "tags": [
+        "tabs",
+        "layoutId",
+        "spring"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/layout-tabs.json"
+    },
+    {
+      "name": "number-ticker",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Number Ticker",
+      "category": "Typography",
+      "description": "Spring-interpolated tabular number counter for dashboards and KPI cards.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "NumberTicker"
+      ],
+      "tags": [
+        "counter",
+        "kpi",
+        "metrics"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/number-ticker.json"
+    },
+    {
+      "name": "text-reveal",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Text Reveal",
+      "category": "Typography",
+      "description": "Word-by-word masked baseline slide for editorial headlines.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "TextReveal"
+      ],
+      "tags": [
+        "headline",
+        "editorial",
+        "mask"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/text-reveal.json"
+    },
+    {
+      "name": "text-scramble",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Text Scramble",
+      "category": "Typography",
+      "description": "Monospace character decode effect triggered on mount or pointer hover.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "TextScramble"
+      ],
+      "tags": [
+        "decode",
+        "terminal",
+        "hover"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/text-scramble.json"
+    },
+    {
+      "name": "marquee",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Marquee",
+      "category": "Layout",
+      "description": "Seamless infinite ticker strip with edge fade mask and pause-on-hover.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "Marquee"
+      ],
+      "tags": [
+        "ticker",
+        "logos",
+        "infinite"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [],
+      "url": "/r/marquee.json"
+    },
+    {
+      "name": "draggable-list",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Draggable Reorder List",
+      "category": "Gestures",
+      "description": "Smooth pointer and touch drag-to-reorder list powered by Motion Reorder.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "strata-css"
+      ],
+      "exports": [
+        "DraggableList"
+      ],
+      "tags": [
+        "drag",
+        "dnd",
+        "reorder"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/draggable-list.json"
+    },
+    {
+      "name": "dock",
+      "kind": "motion",
+      "type": "registry:component",
+      "title": "Magnification Dock",
+      "category": "Pointer",
+      "description": "Desktop-style floating app dock with smooth pointer proximity magnification.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "use-reduced-motion",
+        "strata-css"
+      ],
+      "exports": [
+        "Dock"
+      ],
+      "tags": [
+        "desktop",
+        "macos",
+        "navigation"
+      ],
+      "assets": [],
+      "standalone": false,
+      "credits": [
+        {
+          "name": "Magic UI",
+          "url": "https://magicui.design",
+          "license": "MIT",
+          "relation": "inspired",
+          "note": "Original clean-room implementation inspired by macOS dock physics."
+        },
+        {
+          "name": "Motion",
+          "url": "https://motion.dev/docs/react",
+          "license": "MIT",
+          "relation": "uses"
+        }
+      ],
+      "url": "/r/dock.json"
+    },
+    {
+      "name": "photo-journal",
+      "kind": "block",
+      "type": "registry:block",
+      "title": "Type journal",
+      "category": "Editorial",
+      "description": "A four-part typographic journal with linked covers, contents and a reader.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "cover-reel",
+        "strata-css"
+      ],
+      "exports": [
+        "PhotoJournalTemplate"
+      ],
+      "tags": [
+        "字体",
+        "海报",
+        "手记",
+        "个人博客",
+        "图文",
+        "文章",
+        "杂志",
+        "journal",
+        "editorial",
+        "portfolio",
+        "blog"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/photo-journal.json"
+    },
+    {
+      "name": "lamp-store",
+      "kind": "block",
+      "type": "registry:block",
+      "title": "Lamp store",
+      "category": "Commerce",
+      "description": "A product page with live light and colour options, a quantity picker, an editable bag and a copyable shopping list.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "product-card",
+        "strata-css"
+      ],
+      "exports": [
+        "LampStoreTemplate"
+      ],
+      "tags": [
+        "灯",
+        "小店",
+        "商店",
+        "电商",
+        "商品详情",
+        "购物车",
+        "购物袋",
+        "商城",
+        "shop",
+        "cart",
+        "product",
+        "store"
+      ],
+      "assets": [],
+      "standalone": true,
+      "credits": [],
+      "url": "/r/lamp-store.json"
+    }
+  ]
+}

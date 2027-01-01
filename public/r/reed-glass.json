@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reed-glass",
+  "type": "registry:component",
+  "title": "Reeded Glass",
+  "description": "Fluted image strips with a movable clear area.",
+  "dependencies": [],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/backgrounds/collection/reed-glass.tsx",
+      "target": "components/backgrounds/reed-glass.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface ReedGlassProps {\n  lang?: string;\n  ribs?: number;\n  src?: string;\n}\n\nexport function ReedGlass({ ribs = 32, src }: ReedGlassProps) {\n  const [split,set]=React.useState(36);\n  const count=Math.max(3,Math.min(128,Math.round(ribs)));\n  return <section className=\"reed-glass\" aria-hidden=\"true\">\n    <style>{`\n      .reed-glass { container-type:inline-size; isolation:isolate; position:relative; width:100%; height:100%; aspect-ratio:1.5; overflow:hidden; font:500 1rem/1.2 \"Inter Variable\",sans-serif; }\n      .reed-glass * { box-sizing:border-box; }\n      .reed-glass { background:#b6c2b8; }\n      .reed-glass b { background:radial-gradient(circle at 25% 70%,#fb420b 0 26%,#fc490c00 26.4%), radial-gradient(ellipse 26% 49% at 63% 33%,#2559ea 0 90%,transparent 91%),#f4dfad; }\n      .reed-glass :is(img,b) { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }\n      .reed-glass .reeds { position:absolute; inset:0; display:flex; }\n      .reed-glass .reeds i { overflow:hidden; position:relative; flex:1; margin-left:-.25px; }\n      .reed-glass .reeds i:after { content:\"\"; position:absolute; inset:0; background:linear-gradient(90deg,#16261f55,transparent 24%,#ecfffb29 60%,#ffffff66 78%,#15201d30); }\n      .reed-glass i :is(img,b) { max-width:none; width:100cqw; transform:scale(.52,1.06); filter:saturate(1.25); }\n      @media (prefers-reduced-motion:reduce) { .reed-glass * { transition:none!important; animation:none!important; } }\n    `}</style>\n    <div style={{position:\"absolute\",inset:0}} onPointerMove={e=>{\n      const box=e.currentTarget.getBoundingClientRect();\n      set((e.clientX-box.left)*100/box.width);\n    }}>\n      {src?<img src={src} alt=\"\"/>:<b/>}\n      <div className=\"reeds\" style={{clipPath:\"inset(0 0 0 \"+split+\"%)\"}}>\n        {Array.from({length:count},(_,i)=><i key={i}>\n          {React.createElement(src?\"img\":\"b\",{\n            ...(src ? {src,alt:\"\",draggable:false} : {}),\n            style:{left:-100*i/count+\"cqw\",transformOrigin:100*(i+.5)/count+\"% center\"}\n          })}\n        </i>)}\n      </div>\n    </div>\n  </section>;\n}\n\nexport default ReedGlass;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { ReedGlass } from \"@/components/backgrounds/reed-glass\";\n\nexport default function Example() {\n  return (\n    <ReedGlass ribs={32} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Paper · Fluted Glass",
+        "url": "https://shaders.paper.design/fluted-glass",
+        "relation": "inspired",
+        "license": "Reference"
+      }
+    ]
+  }
+}

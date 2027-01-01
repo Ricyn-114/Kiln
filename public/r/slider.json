@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "title": "Slider",
+  "description": "Single or dual-thumb range slider for continuous values like opacity, radius, volume or price ranges.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/slider.tsx",
+      "target": "components/ui/slider.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { Slider as RadixSlider } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nexport const Slider = React.forwardRef<\n  HTMLSpanElement,\n  React.ComponentPropsWithoutRef<typeof RadixSlider.Root>\n>(function Slider({ className, defaultValue, value, ...props }, ref) {\n  const thumbCount = Array.isArray(value) ? value.length : Array.isArray(defaultValue) ? defaultValue.length : 1;\n  return (\n    <RadixSlider.Root\n      ref={ref}\n      value={value}\n      defaultValue={defaultValue}\n      data-slot=\"slider\"\n      className={cn(\n        \"relative flex w-full touch-none select-none items-center py-2 data-disabled:opacity-50\",\n        className,\n      )}\n      {...props}\n    >\n      <RadixSlider.Track className=\"relative h-1.5 w-full grow overflow-hidden rounded-full bg-surface-2\">\n        <RadixSlider.Range className=\"absolute h-full bg-accent\" />\n      </RadixSlider.Track>\n      {Array.from({ length: thumbCount }).map((_, i) => (\n        <RadixSlider.Thumb\n          key={i}\n          aria-label={thumbCount === 1 ? props[\"aria-label\"] : undefined}\n          aria-labelledby={thumbCount === 1 ? props[\"aria-labelledby\"] : undefined}\n          className=\"edge border-border-strong block size-4 cursor-pointer rounded-full bg-surface shadow-sm transition-ui hover:scale-110 focus-ring\"\n        />\n      ))}\n    </RadixSlider.Root>\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { Slider } from \"@/components/ui/slider\";\n\nexport default function Example() {\n  return (\n    <Slider step={1} disabled={false} aria-label=\"Volume\" defaultValue={[40]} max={100} />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Radix UI",
+        "url": "https://www.radix-ui.com/primitives",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "print-orbit",
+  "type": "registry:component",
+  "title": "Halftone Orbit",
+  "description": "Rotate a halftone torus, adjusting paper, dot pitch and ink.",
+  "dependencies": [],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/backgrounds/collection/print-orbit.tsx",
+      "target": "components/backgrounds/print-orbit.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface PrintOrbitProps {\n  paper?: string;\n  ink?: string;\n  pitch?: number;\n  lang?: string;\n}\n\n// Orthographic projection. The dot radius encodes light, with back-facing\n// samples removed by testing each normal against the view direction.\nexport function PrintOrbit({paper=\"#ff612e\",ink=\"#251815\",pitch=42}:PrintOrbitProps){\n  const ref=React.useRef<HTMLCanvasElement>(null);\n  React.useEffect(()=>{\n    const el=ref.current,ctx=el?.getContext(\"2d\");\n    if(!el||!ctx)return;\n    const reduce=matchMedia(\"(prefers-reduced-motion: reduce)\");\n    const rings=Math.min(78,Math.max(16,Math.floor(pitch)));\n    let frame=0,w=1,h=1,ax=.86,az=-.57,bx=ax,bz=az;\n    const draw=()=>{\n      frame=0;\n      const rate=reduce.matches?1:.13;\n      ax+=(bx-ax)*rate;az+=(bz-az)*rate;\n      ctx.clearRect(0,0,w,h);\n      const sin=Math.sin(ax),cos=Math.cos(ax),rot=Math.cos(az),tilt=Math.sin(az);\n      const unit=Math.min(w,h*1.5)*.325;\n      ctx.fillStyle=ink;\n      ctx.beginPath();\n      for(let j=0;j<rings;j++){\n        const a=2*Math.PI*j/rings;\n        const r=1+.485*Math.cos(a);\n        const dots=Math.round(2*r*rings);\n        for(let k=0;k<dots;k++){\n          const b=2*Math.PI*(k+.5*(j%2))/dots;\n          const nx=Math.cos(a)*Math.cos(b),ny=Math.cos(a)*Math.sin(b),nz=Math.sin(a);\n          const depth=ny*sin+nz*cos;\n          if(depth<=0)continue;\n          const u=r*Math.cos(b),v=r*Math.sin(b)*cos-.485*nz*sin;\n          const x=w*.5+unit*(u*rot-v*tilt);\n          const y=h*.5+unit*(u*tilt+v*rot);\n          const light=nx*-.42+(ny*cos-nz*sin)*-.56+depth*.48;\n          const radius=(.38+1.45*Math.pow(Math.max(.015,.85-light),.78))*unit/rings;\n          ctx.moveTo(x+radius,y);\n          ctx.arc(x,y,radius,0,Math.PI*2);\n        }\n      }\n      ctx.fill();\n      if(Math.abs(ax-bx)+Math.abs(az-bz)>.0008)frame=requestAnimationFrame(draw);\n    };\n    const aim=(x:number,y:number)=>{bx=x;bz=y;if(!frame)frame=requestAnimationFrame(draw);};\n    const move=(e:PointerEvent)=>{\n      const rect=el.getBoundingClientRect();\n      if(rect.width&&rect.height)aim(.28+(e.clientY-rect.top)/rect.height*1.01,-1.41+1.78*(e.clientX-rect.left)/rect.width);\n    };\n    const reset=()=>aim(.86,-.57);\n    const observer=new ResizeObserver(([entry])=>{\n      const {width,height}=entry.contentRect;\n      if(!width||!height)return;\n      const dpr=Math.min(devicePixelRatio||1,2);\n      el.width=w=Math.round(width*dpr); el.height=h=Math.round(height*dpr);\n      if(!frame)frame=requestAnimationFrame(draw);\n    });\n    observer.observe(el);el.addEventListener(\"pointermove\",move);el.addEventListener(\"pointerleave\",reset);\n    return ()=>{observer.disconnect();cancelAnimationFrame(frame);el.removeEventListener(\"pointermove\",move);el.removeEventListener(\"pointerleave\",reset);};\n  },[ink,pitch]);\n  return <div aria-hidden=\"true\" style={{width:\"100%\",height:\"100%\",aspectRatio:1.5,position:\"relative\",background:paper}}>\n    <canvas ref={ref} style={{position:\"absolute\",inset:0,width:\"100%\",height:\"100%\"}}/>\n  </div>;\n}\n\nexport default PrintOrbit;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { PrintOrbit } from \"@/components/backgrounds/print-orbit\";\n\nexport default function Example() {\n  return (\n    <PrintOrbit pitch={42} paper={\"#ff612e\"} ink={\"#251815\"} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": []
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Terminal — Phosphor on black, monospace all the way down.",
+  "meta": {
+    "id": "terminal",
+    "name": "Terminal",
+    "description": "A monospace developer theme that borrows from CRT terminals and TUIs. Zero radius, no shadows, square brackets and uppercase labels. Phosphor green signals activity. Built for CLIs-turned-GUIs, devtools, logs, and agent consoles. The light mode is an amber-paper printout.",
+    "principles": [
+      "Monospace for every piece of text; align things on a character grid.",
+      "No shadows and no radius — use borders and inverse video for emphasis.",
+      "Green accent means 'live' or 'selected'; status colors are ANSI-inspired.",
+      "Prefer text affordances (›, [x], ▌) over decorative icons."
+    ],
+    "defaultMode": "dark",
+    "generator": "Kiln"
+  },
+  "color": {
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "oklch(0.955 0.025 90)",
+        "$description": "App canvas, the furthest-back layer"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "oklch(0.975 0.02 90)",
+        "$description": "Cards, panels, sidebars"
+      },
+      "surface2": {
+        "$type": "color",
+        "$value": "oklch(0.925 0.03 90)",
+        "$description": "Recessed wells, hover fills, secondary panels"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "oklch(0.975 0.02 90)",
+        "$description": "Popovers, menus, dialogs, toasts"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "oklch(0.26 0.04 150)",
+        "$description": "Primary text"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "oklch(0.42 0.04 150)",
+        "$description": "Secondary text"
+      },
+      "fgSubtle": {
+        "$type": "color",
+        "$value": "oklch(0.56 0.035 140)",
+        "$description": "Tertiary text, placeholders, disabled"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "oklch(0.26 0.04 150 / 0.25)",
+        "$description": "Default hairlines and dividers"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "oklch(0.26 0.04 150 / 0.55)",
+        "$description": "Emphasized borders, input outlines, rules"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "oklch(0.48 0.13 150)",
+        "$description": "Primary actions, selection, focus"
+      },
+      "accentFg": {
+        "$type": "color",
+        "$value": "oklch(0.97 0.02 90)",
+        "$description": "Text/icons on accent fills"
+      },
+      "accent2": {
+        "$type": "color",
+        "$value": "oklch(0.6 0.14 60)",
+        "$description": "Supporting hue for charts and highlights"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "oklch(0.5 0.13 150)",
+        "$description": "Positive status"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "oklch(0.6 0.14 70)",
+        "$description": "Cautionary status"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "oklch(0.52 0.19 28)",
+        "$description": "Destructive / error status"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "oklch(0.5 0.1 230)",
+        "$description": "Neutral informational status"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "oklch(0.26 0.04 150 / 0.3)",
+        "$description": "Modal backdrop"
+      }
+    },
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "oklch(0.13 0.012 160)",
+        "$description": "App canvas, the furthest-back layer"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "oklch(0.16 0.015 160)",
+        "$description": "Cards, panels, sidebars"
+      },
+      "surface2": {
+        "$type": "color",
+        "$value": "oklch(0.2 0.02 160)",
+        "$description": "Recessed wells, hover fills, secondary panels"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "oklch(0.17 0.016 160)",
+        "$description": "Popovers, menus, dialogs, toasts"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "oklch(0.9 0.05 150)",
+        "$description": "Primary text"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "oklch(0.72 0.06 150)",
+        "$description": "Secondary text"
+      },
+      "fgSubtle": {
+        "$type": "color",
+        "$value": "oklch(0.55 0.05 150)",
+        "$description": "Tertiary text, placeholders, disabled"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "oklch(0.85 0.15 150 / 0.18)",
+        "$description": "Default hairlines and dividers"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "oklch(0.85 0.15 150 / 0.38)",
+        "$description": "Emphasized borders, input outlines, rules"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "oklch(0.84 0.2 145)",
+        "$description": "Primary actions, selection, focus"
+      },
+      "accentFg": {
+        "$type": "color",
+        "$value": "oklch(0.13 0.012 160)",
+        "$description": "Text/icons on accent fills"
+      },
+      "accent2": {
+        "$type": "color",
+        "$value": "oklch(0.82 0.14 75)",
+        "$description": "Supporting hue for charts and highlights"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "oklch(0.84 0.2 145)",
+        "$description": "Positive status"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "oklch(0.84 0.15 85)",
+        "$description": "Cautionary status"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "oklch(0.7 0.2 25)",
+        "$description": "Destructive / error status"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "oklch(0.78 0.12 210)",
+        "$description": "Neutral informational status"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "oklch(0 0 0 / 0.65)",
+        "$description": "Modal backdrop"
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "\"JetBrains Mono Variable\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "package": "@fontsource-variable/jetbrains-mono"
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": "\"JetBrains Mono Variable\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "package": "@fontsource-variable/jetbrains-mono"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "\"JetBrains Mono Variable\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "package": "@fontsource-variable/jetbrains-mono"
+    },
+    "weight": {
+      "body": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "display": {
+        "$type": "fontWeight",
+        "$value": 700
+      }
+    },
+    "tracking": {
+      "display": {
+        "$type": "dimension",
+        "$value": "-0.01em"
+      },
+      "label": {
+        "$type": "dimension",
+        "$value": "0.1em"
+      }
+    },
+    "case": {
+      "display": "none",
+      "label": "uppercase"
+    },
+    "lineHeight": {
+      "$type": "number",
+      "$value": 1.6
+    }
+  },
+  "fontSize": {
+    "2xs": {
+      "$type": "dimension",
+      "$value": "0.625rem"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "0.6875rem"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0.7813rem"
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": "0.8438rem"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "0.9492rem"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1.1391rem"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "1.3669rem"
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "1.6402rem"
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": "1.9683rem"
+    },
+    "5xl": {
+      "$type": "dimension",
+      "$value": "2.362rem"
+    },
+    "6xl": {
+      "$type": "dimension",
+      "$value": "2.8344rem"
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "0px"
+    }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "$value": "1px"
+  },
+  "spacing": {
+    "unit": {
+      "$type": "dimension",
+      "$value": "0.2375rem",
+      "$description": "Multiply by N for spacing step N (Tailwind --spacing)"
+    }
+  },
+  "shadow": {
+    "style": "none",
+    "light": {
+      "--elevation-xs": "none",
+      "--elevation-sm": "none",
+      "--elevation-md": "none",
+      "--elevation-lg": "none",
+      "--elevation-xl": "none",
+      "--elevation-inset": "none"
+    },
+    "dark": {
+      "--elevation-xs": "none",
+      "--elevation-sm": "none",
+      "--elevation-md": "none",
+      "--elevation-lg": "none",
+      "--elevation-xl": "none",
+      "--elevation-inset": "none"
+    }
+  },
+  "material": {
+    "alpha": {
+      "$type": "number",
+      "$value": 1
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "noise": {
+      "$type": "number",
+      "$value": 0.1
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "54ms"
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "90ms"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "162ms"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "spring": {
+      "stiffness": 900,
+      "damping": 50
+    }
+  },
+  "background": {
+    "id": "scanlines",
+    "props": {
+      "opacity": 0.18
+    }
+  }
+}

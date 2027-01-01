@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "silk-lines",
+  "type": "registry:component",
+  "title": "Contour",
+  "description": "A field of layered vector curves that bends around the pointer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/backgrounds/collection/silk-lines.tsx",
+      "target": "components/backgrounds/silk-lines.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface SilkLinesProps {\n  lang?: string;\n  lineCount?: number;\n  stroke?: string;\n}\n\nexport function SilkLines({ lineCount = 56, stroke=\"#ccf3d2\" }: SilkLinesProps) {\n  const [pos,move]=React.useState([.63,.36]);\n  const count=Math.max(3,Math.min(Math.round(lineCount),140));\n  return <section className=\"silk-lines\" aria-hidden=\"true\">\n    <style>{`\n      .silk-lines { container-type:inline-size; isolation:isolate; position:relative; width:100%; height:100%; aspect-ratio:1.5; overflow:hidden; font:500 1rem/1.2 \"Inter Variable\",sans-serif; }\n      .silk-lines * { box-sizing:border-box; }\n      .silk-lines { background:#0e2929; }\n      .silk-lines svg { display:block; width:100%; height:100%; }\n      @media (prefers-reduced-motion:reduce) { .silk-lines * { transition:none!important; animation:none!important; } }\n    `}</style>\n    <svg viewBox=\"0 0 900 600\" preserveAspectRatio=\"none\" fill=\"none\" stroke={stroke}\n      onPointerMove={e=>{\n        const b=e.currentTarget.getBoundingClientRect();\n        move([(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]);\n      }}>\n      {Array.from({length: count},(_,i)=>{\n        const t=i/(count-1), phase=t*5.6;\n        const y=t*640-20, dx=pos[0]*560+170;\n        const peak=pos[1]*540+30+Math.sin(phase)*78+t*98;\n        const bend=Math.cos(phase)*155;\n        return <path key={i} strokeWidth={1.5} opacity={.5+.42*Math.sin(t*3.14)}\n          d={`M-10 ${y+bend} C ${dx*.55} ${y-bend*.8-180} ${dx-150} ${peak} ${dx} ${peak} S 760 ${y+bend+190} 920 ${y-bend}`}/>;\n      })}\n    </svg>\n  </section>;\n}\n\nexport default SilkLines;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { SilkLines } from \"@/components/backgrounds/silk-lines\";\n\nexport default function Example() {\n  return (\n    <SilkLines lineCount={56} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Paper · Waves",
+        "url": "https://shaders.paper.design/waves",
+        "relation": "inspired",
+        "license": "Reference"
+      }
+    ]
+  }
+}

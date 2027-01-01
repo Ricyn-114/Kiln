@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "talk-times",
+  "type": "registry:ui",
+  "title": "On Stage",
+  "description": "Expand a session and save it to a local agenda.",
+  "dependencies": [
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/collection/talk-times.tsx",
+      "target": "components/ui/talk-times.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Accordion } from \"radix-ui\";\nimport { Plus, Check } from \"lucide-react\";\n\nconst talks = [\n  [\"10:00\",\"Signs of the city\",\"Nora Lane\",\"Studio A\"],\n  [\"11:30\",\"Books in motion\",\"Leo Park\",\"Theatre\"],\n  [\"14:00\",\"Making a typeface\",\"Mia Chen\",\"Studio B\"],\n  [\"16:30\",\"After the screen\",\"Noah Yu\",\"Theatre\"],\n];\n\nexport interface TalkTimesProps {\n  lang?: string;\n  title?: string;\n  sessions?: string[][];\n  onSave?: (times:string[])=>void;\n}\n\nexport function TalkTimes({ title = \"Design Week\", sessions=talks, onSave }: TalkTimesProps) {\n  const [saved,set]=React.useState<string[]>([]);\n  const toggle=(time:string)=>{\n    const next=saved.includes(time)?saved.filter(t=>t!==time):[...saved,time];\n    set(next); onSave?.(next);\n  };\n  return <section className=\"talk-times\">\n    <style>{`\n      .talk-times { container-type:inline-size; isolation:isolate; position:relative; width:100%; height:100%; aspect-ratio:1.5; overflow:hidden; font:500 1rem/1.2 \"Inter Variable\",sans-serif; }\n      .talk-times * { box-sizing:border-box; }\n      .talk-times :where(button) { background:none; font:inherit; color:inherit; border:0; padding:0; text-align:inherit; cursor:pointer; }\n.talk-times button:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }\n      .talk-times { background:#ffd348; color:#23211b; }\n      .talk-times .talk-panel { width:100%; height:100%; overflow:auto; padding:4cqw 5.8cqw; scrollbar-width:thin; }\n      .talk-times header { display:flex; align-items:center; justify-content:space-between; margin-bottom:3.2cqw; font:710 7.3cqw/1 \"Inter Tight Variable\",sans-serif; letter-spacing:-.045em; }\n      .talk-times header small { font:550 3.3cqw \"Inter Variable\",sans-serif; letter-spacing:-.03em; }\n      .talk-times h3 { margin:0; }\n      .talk-times h3 button { display:grid; align-items:center; grid-template-columns:16cqw 1fr 4cqw; width:100%; height:9.45cqw; font:580 4.3cqw \"Inter Tight Variable\",sans-serif; letter-spacing:-.025em; border-top:1px solid #33290a75; }\n      .talk-times time { font:500 3.1cqw \"Geist Mono Variable\",monospace; }\n      .talk-times svg { width:4cqw; height:4cqw; transition:transform .25s; }\n      .talk-times [aria-expanded=true] svg { transform:rotate(45deg); }\n      .talk-times .talk-extra { overflow:hidden; }\n      .talk-times .talk-extra[data-state=open] { animation:talk-enter .24s ease-out; }\n      .talk-times .talk-extra[data-state=closed] { animation:talk-leave .18s ease-out; }\n      .talk-times .talk-extra > div { padding:0 0 2.1cqw 16cqw; display:flex; align-items:center; justify-content:space-between; font-size:3.1cqw; }\n      .talk-times .talk-extra button { display:flex; align-items:center; justify-content:center; gap:.8cqw; min-width:16cqw; height:6cqw; background:#252318; color:#ffdf7e; border-radius:5cqw; }\n      .talk-times .talk-extra svg { width:3cqw; }\n      @keyframes talk-enter { from { height:0; opacity:0; } to { height:var(--radix-accordion-content-height); opacity:1; } }\n      @keyframes talk-leave { from { height:var(--radix-accordion-content-height); } to { height:0; opacity:0; } }\n      @media (prefers-reduced-motion:reduce) { .talk-times * { transition:none!important; animation:none!important; } }\n    `}</style>\n    <div className=\"talk-panel\">\n      <header>{title}<small>{saved.length} saved</small></header>\n      <Accordion.Root type=\"single\" collapsible defaultValue={sessions[1]?.[0]}>\n        {sessions.map(([time,name,person,place])=><Accordion.Item value={time} key={time}>\n          <Accordion.Header><Accordion.Trigger><time>{time}</time>{name}<Plus/></Accordion.Trigger></Accordion.Header>\n          <Accordion.Content className=\"talk-extra\"><div>\n            {person} · {place}\n            <button type=\"button\" aria-pressed={saved.includes(time)} onClick={()=>toggle(time)}>\n              {saved.includes(time)?<><Check/>Saved</>:\"Save\"}\n            </button>\n          </div></Accordion.Content>\n        </Accordion.Item>)}\n      </Accordion.Root>\n    </div>\n  </section>;\n}\n\nexport default TalkTimes;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { TalkTimes } from \"@/components/ui/talk-times\";\n\nexport default function Example() {\n  return (\n    <TalkTimes title={\"Design Week\"} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Radix · Accordion",
+        "url": "https://www.radix-ui.com/primitives/docs/components/accordion",
+        "relation": "uses",
+        "license": "MIT"
+      }
+    ]
+  }
+}

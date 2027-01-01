@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "draggable-list",
+  "type": "registry:component",
+  "title": "Draggable Reorder List",
+  "description": "Smooth pointer and touch drag-to-reorder list powered by Motion Reorder.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/draggable-list.tsx",
+      "target": "components/motion/draggable-list.tsx",
+      "type": "registry:component",
+      "content": "import type { ReactNode } from \"react\";\nimport { Reorder } from \"motion/react\";\nimport { GripVertical } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface DraggableItem {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  meta?: string;\n}\n\nexport interface DraggableListProps {\n  items: DraggableItem[];\n  onReorder: (next: DraggableItem[]) => void;\n  className?: string;\n}\n\nexport function DraggableList({ items, onReorder, className }: DraggableListProps) {\n  return (\n    <Reorder.Group axis=\"y\" values={items} onReorder={onReorder} className={cn(\"flex flex-col gap-2\", className)}>\n      {items.map((item, index) => (\n        <Reorder.Item\n          key={item.id}\n          value={item}\n          tabIndex={0}\n          aria-label={item.label}\n          onKeyDown={(event) => {\n            if (event.key !== \"ArrowUp\" && event.key !== \"ArrowDown\") return;\n            event.preventDefault();\n            const target = index + (event.key === \"ArrowUp\" ? -1 : 1);\n            if (target < 0 || target >= items.length) return;\n            const next = items.slice();\n            [next[index], next[target]] = [next[target], next[index]];\n            onReorder(next);\n          }}\n          className=\"edge border-border flex cursor-grab items-center gap-3 rounded-lg bg-surface px-3.5 py-2.5 text-sm text-fg shadow-xs active:cursor-grabbing active:shadow-md\"\n        >\n          <GripVertical className=\"size-4 shrink-0 touch-none text-fg-subtle\" />\n          {item.icon}\n          <span className=\"flex-1 font-medium\">{item.label}</span>\n          {item.meta && <span className=\"font-mono text-2xs text-fg-subtle\">{item.meta}</span>}\n        </Reorder.Item>\n      ))}\n    </Reorder.Group>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport * as React from \"react\";\nimport { DraggableList } from \"@/components/motion/draggable-list\";\n\nexport default function Example() {\n  const [value, setValue] = React.useState([{ id: \"1\", label: \"Cover\" }, { id: \"2\", label: \"Index\" }]);\n  return (\n    <DraggableList items={value} onReorder={setValue} />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

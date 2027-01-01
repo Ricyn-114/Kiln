@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "wind-field",
+  "type": "registry:component",
+  "title": "Wind Field",
+  "description": "A field of short strokes that turns with the pointer.",
+  "dependencies": [],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/backgrounds/collection/wind-field.tsx",
+      "target": "components/backgrounds/wind-field.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nexport interface WindFieldProps {\n  ground?: string;\n  ink?: string;\n  density?: number;\n  lang?: string;\n}\n\n// A stationary vector field. The pointer displaces the vortex. The canvas\n// redraws only on a resize or while settling, so a gallery of them can idle.\nexport function WindField({ground=\"#1733bd\",ink=\"#b1fafa\",density=31}:WindFieldProps) {\n  const canvas=React.useRef<HTMLCanvasElement>(null);\n  React.useEffect(()=>{\n    const el=canvas.current, ctx=el?.getContext(\"2d\");\n    if(!el || !ctx)return;\n    const count=Math.min(80,Math.max(9,Math.round(density)));\n    const calm=window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n    let w=1,h=1,raf=0, x=.58,y=.46, tx=x,ty=y;\n    const render=()=>{\n      raf=0;\n      const ease=calm.matches?1:.16;\n      x+=(tx-x)*ease; y+=(ty-y)*ease;\n      ctx.clearRect(0,0,w,h);\n      const pitch=w/count;\n      ctx.fillStyle=ink;\n      for (let row=0;row<h/pitch+1;row++) {\n        for(let col=0;col<count;col++) {\n          const u=(col+.5)*pitch,v=(row+.45)*pitch;\n          const dx=(u-x*w)/w, dy=(v-y*h)/w, radius=Math.hypot(dx,dy);\n          const angle=Math.atan2(dy,dx)+Math.PI*.34+Math.sin(8*radius-5*dx)*.75;\n          const strength=.5+.5*Math.cos(15*radius+Math.sin(4*dy));\n          const along=pitch*(.54+.35*strength), cross=pitch*(.17+.13*strength);\n          ctx.globalAlpha=(.33+.67*strength)*Math.min(1,radius*23);\n          ctx.save(); ctx.translate(u,v); ctx.rotate(angle);\n          ctx.beginPath();\n          ctx.roundRect(-along*.5,-cross*.5,along,cross,cross*.5);\n          ctx.fill();ctx.restore();\n        }\n      }\n      if(Math.abs(tx-x)+Math.abs(ty-y)>.0004)raf=requestAnimationFrame(render);\n    };\n    const aim=(a:number,b:number)=>{tx=a;ty=b;if(!raf)raf=requestAnimationFrame(render);};\n    const move=(e:PointerEvent)=>{\n      const r=el.getBoundingClientRect();\n      if (r.width&&r.height) aim((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);\n    };\n    const reset=()=>aim(.58,.46);\n    const observer=new ResizeObserver(([entry])=>{\n      const {width,height}=entry.contentRect;\n      if(!width||!height)return;\n      const dpr=Math.min(2,window.devicePixelRatio||1);\n      el.width=w=Math.round(width*dpr); el.height=h=Math.round(height*dpr);\n      if(!raf)raf=requestAnimationFrame(render);\n    });\n    observer.observe(el);\n    el.addEventListener(\"pointermove\",move); el.addEventListener(\"pointerleave\",reset);\n    return ()=>{observer.disconnect();cancelAnimationFrame(raf);el.removeEventListener(\"pointermove\",move);el.removeEventListener(\"pointerleave\",reset);};\n  },[ink,density]);\n  return <div aria-hidden=\"true\" style={{position:\"relative\",width:\"100%\",height:\"100%\",aspectRatio:\"1.5\",background:ground}}>\n    <canvas ref={canvas} style={{position:\"absolute\",inset:0,width:\"100%\",height:\"100%\"}}/>\n  </div>;\n}\n\nexport default WindField;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { WindField } from \"@/components/backgrounds/wind-field\";\n\nexport default function Example() {\n  return (\n    <WindField density={31} ground={\"#1733bd\"} ink={\"#b1fafa\"} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": []
+  }
+}

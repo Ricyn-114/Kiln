@@ -1,0 +1,391 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Platinum — A late-90s desktop, lovingly remastered.",
+  "meta": {
+    "id": "retro",
+    "name": "Platinum",
+    "description": "Classic desktop OS chrome: platinum grays, beveled controls that physically depress, a pixel display face for titles and a crisp sans for content. Selection is a saturated royal blue. Ideal for desktop apps, utilities, games and nostalgic side projects. Dark mode is 'after hours' slate.",
+    "principles": [
+      "Controls are raised with a 1px bevel; pressed/inset states flip the bevel.",
+      "Window chrome: title bars with the pixel display face, small radius (2px).",
+      "Selection is solid royal blue with white text — no soft tints.",
+      "Instant feedback: short, linear transitions; avoid modern spring wobble."
+    ],
+    "defaultMode": "light",
+    "generator": "Kiln"
+  },
+  "color": {
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "oklch(0.8 0.008 260)",
+        "$description": "App canvas, the furthest-back layer"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "oklch(0.885 0.004 260)",
+        "$description": "Cards, panels, sidebars"
+      },
+      "surface2": {
+        "$type": "color",
+        "$value": "oklch(0.84 0.006 260)",
+        "$description": "Recessed wells, hover fills, secondary panels"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "oklch(0.9 0.004 260)",
+        "$description": "Popovers, menus, dialogs, toasts"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "oklch(0.15 0 0)",
+        "$description": "Primary text"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "oklch(0.35 0.005 260)",
+        "$description": "Secondary text"
+      },
+      "fgSubtle": {
+        "$type": "color",
+        "$value": "oklch(0.5 0.008 260)",
+        "$description": "Tertiary text, placeholders, disabled"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "oklch(0.45 0.008 260)",
+        "$description": "Default hairlines and dividers"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "oklch(0.2 0 0)",
+        "$description": "Emphasized borders, input outlines, rules"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "oklch(0.45 0.22 268)",
+        "$description": "Primary actions, selection, focus"
+      },
+      "accentFg": {
+        "$type": "color",
+        "$value": "oklch(1 0 0)",
+        "$description": "Text/icons on accent fills"
+      },
+      "accent2": {
+        "$type": "color",
+        "$value": "oklch(0.55 0.13 175)",
+        "$description": "Supporting hue for charts and highlights"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "oklch(0.52 0.15 145)",
+        "$description": "Positive status"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "oklch(0.72 0.16 80)",
+        "$description": "Cautionary status"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "oklch(0.55 0.22 27)",
+        "$description": "Destructive / error status"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "oklch(0.5 0.15 240)",
+        "$description": "Neutral informational status"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "oklch(0.2 0 0 / 0.25)",
+        "$description": "Modal backdrop"
+      }
+    },
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "oklch(0.27 0.025 265)",
+        "$description": "App canvas, the furthest-back layer"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "oklch(0.34 0.02 265)",
+        "$description": "Cards, panels, sidebars"
+      },
+      "surface2": {
+        "$type": "color",
+        "$value": "oklch(0.3 0.022 265)",
+        "$description": "Recessed wells, hover fills, secondary panels"
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "oklch(0.36 0.02 265)",
+        "$description": "Popovers, menus, dialogs, toasts"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "oklch(0.95 0.005 265)",
+        "$description": "Primary text"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "oklch(0.8 0.01 265)",
+        "$description": "Secondary text"
+      },
+      "fgSubtle": {
+        "$type": "color",
+        "$value": "oklch(0.65 0.015 265)",
+        "$description": "Tertiary text, placeholders, disabled"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "oklch(0.18 0.02 265)",
+        "$description": "Default hairlines and dividers"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "oklch(0.1 0.01 265)",
+        "$description": "Emphasized borders, input outlines, rules"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "oklch(0.62 0.18 268)",
+        "$description": "Primary actions, selection, focus"
+      },
+      "accentFg": {
+        "$type": "color",
+        "$value": "oklch(1 0 0)",
+        "$description": "Text/icons on accent fills"
+      },
+      "accent2": {
+        "$type": "color",
+        "$value": "oklch(0.72 0.12 175)",
+        "$description": "Supporting hue for charts and highlights"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "oklch(0.72 0.15 145)",
+        "$description": "Positive status"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "oklch(0.8 0.15 80)",
+        "$description": "Cautionary status"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "oklch(0.68 0.2 27)",
+        "$description": "Destructive / error status"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "oklch(0.7 0.13 240)",
+        "$description": "Neutral informational status"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "oklch(0 0 0 / 0.4)",
+        "$description": "Modal backdrop"
+      }
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "\"Geist Variable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "package": "@fontsource-variable/geist"
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": "\"Silkscreen\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "package": "@fontsource/silkscreen"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace",
+      "package": "@fontsource/ibm-plex-mono"
+    },
+    "weight": {
+      "body": {
+        "$type": "fontWeight",
+        "$value": 400
+      },
+      "display": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    },
+    "tracking": {
+      "display": {
+        "$type": "dimension",
+        "$value": "0em"
+      },
+      "label": {
+        "$type": "dimension",
+        "$value": "0em"
+      }
+    },
+    "case": {
+      "display": "none",
+      "label": "none"
+    },
+    "lineHeight": {
+      "$type": "number",
+      "$value": 1.45
+    }
+  },
+  "fontSize": {
+    "2xs": {
+      "$type": "dimension",
+      "$value": "0.625rem"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "0.7rem"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "0.7875rem"
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": "0.875rem"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "0.9844rem"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1.1812rem"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "1.4175rem"
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "1.701rem"
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": "2.0412rem"
+    },
+    "5xl": {
+      "$type": "dimension",
+      "$value": "2.4494rem"
+    },
+    "6xl": {
+      "$type": "dimension",
+      "$value": "2.9393rem"
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "3px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "5px"
+    }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "$value": "1px"
+  },
+  "spacing": {
+    "unit": {
+      "$type": "dimension",
+      "$value": "0.2375rem",
+      "$description": "Multiply by N for spacing step N (Tailwind --spacing)"
+    }
+  },
+  "shadow": {
+    "style": "bevel",
+    "light": {
+      "--elevation-xs": "inset 1px 1px 0 oklch(1 0 0 / 0.95), inset -1px -1px 0 oklch(0.35 0 0 / 0.55)",
+      "--elevation-sm": "inset 1px 1px 0 oklch(1 0 0 / 0.95), inset -1px -1px 0 oklch(0.35 0 0 / 0.55)",
+      "--elevation-md": "inset 1px 1px 0 oklch(1 0 0 / 0.95), inset -1px -1px 0 oklch(0.35 0 0 / 0.55), 2px 2px 0 oklch(0 0 0 / 0.25)",
+      "--elevation-lg": "inset 1px 1px 0 oklch(1 0 0 / 0.95), inset -1px -1px 0 oklch(0.35 0 0 / 0.55), 3px 3px 0 oklch(0 0 0 / 0.3)",
+      "--elevation-xl": "inset 1px 1px 0 oklch(1 0 0 / 0.95), inset -1px -1px 0 oklch(0.35 0 0 / 0.55), 4px 4px 0 oklch(0 0 0 / 0.35)",
+      "--elevation-inset": "inset 1px 1px 0 oklch(0.35 0 0 / 0.55), inset -1px -1px 0 oklch(1 0 0 / 0.95)"
+    },
+    "dark": {
+      "--elevation-xs": "inset 1px 1px 0 oklch(1 0 0 / 0.22), inset -1px -1px 0 oklch(0 0 0 / 0.55)",
+      "--elevation-sm": "inset 1px 1px 0 oklch(1 0 0 / 0.22), inset -1px -1px 0 oklch(0 0 0 / 0.55)",
+      "--elevation-md": "inset 1px 1px 0 oklch(1 0 0 / 0.22), inset -1px -1px 0 oklch(0 0 0 / 0.55), 2px 2px 0 oklch(0 0 0 / 0.5)",
+      "--elevation-lg": "inset 1px 1px 0 oklch(1 0 0 / 0.22), inset -1px -1px 0 oklch(0 0 0 / 0.55), 3px 3px 0 oklch(0 0 0 / 0.55)",
+      "--elevation-xl": "inset 1px 1px 0 oklch(1 0 0 / 0.22), inset -1px -1px 0 oklch(0 0 0 / 0.55), 4px 4px 0 oklch(0 0 0 / 0.6)",
+      "--elevation-inset": "inset 1px 1px 0 oklch(0 0 0 / 0.55), inset -1px -1px 0 oklch(1 0 0 / 0.22)"
+    }
+  },
+  "material": {
+    "alpha": {
+      "$type": "number",
+      "$value": 1
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "0px"
+    },
+    "noise": {
+      "$type": "number",
+      "$value": 0
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "48ms"
+      },
+      "base": {
+        "$type": "duration",
+        "$value": "80ms"
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "144ms"
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    },
+    "spring": {
+      "stiffness": 1000,
+      "damping": 60
+    }
+  },
+  "background": {
+    "id": "dither",
+    "props": {
+      "pattern": "checker"
+    }
+  }
+}

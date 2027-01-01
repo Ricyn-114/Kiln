@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "type": "registry:component",
+  "title": "3D Tilt Card",
+  "description": "Perspective-tilting card with spring damping and optional specular glare sheen.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/tilt-card.tsx",
+      "target": "components/motion/tilt-card.tsx",
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { motion, useMotionValue, useSpring, useTransform } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nexport interface TiltCardProps {\n  children: React.ReactNode;\n  maxTilt?: number;\n  glare?: boolean;\n  className?: string;\n}\n\nexport function TiltCard({ children, maxTilt = 10, glare = true, className }: TiltCardProps) {\n  const ref = React.useRef<HTMLDivElement>(null);\n  const reduced = useReducedMotion();\n  const px = useMotionValue(0.5);\n  const py = useMotionValue(0.5);\n\n  const rx = useSpring(useTransform(py, [0, 1], [maxTilt, -maxTilt]), { stiffness: 260, damping: 24 });\n  const ry = useSpring(useTransform(px, [0, 1], [-maxTilt, maxTilt]), { stiffness: 260, damping: 24 });\n  const [sheen, setSheen] = React.useState({ x: 50, y: 50, active: false });\n\n  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {\n    if (reduced || !ref.current) return;\n    const r = ref.current.getBoundingClientRect();\n    const nx = (e.clientX - r.left) / r.width;\n    const ny = (e.clientY - r.top) / r.height;\n    px.set(nx);\n    py.set(ny);\n    setSheen({ x: nx * 100, y: ny * 100, active: true });\n  };\n\n  const onLeave = () => {\n    px.set(0.5);\n    py.set(0.5);\n    setSheen((s) => ({ ...s, active: false }));\n  };\n\n  return (\n    <div style={{ perspective: 900 }}>\n      <motion.div\n        ref={ref}\n        style={reduced ? undefined : { rotateX: rx, rotateY: ry, transformStyle: \"preserve-3d\" }}\n        onPointerMove={onMove}\n        onPointerLeave={onLeave}\n        className={cn(\"edge border-border relative overflow-hidden rounded-xl bg-surface shadow-md\", className)}\n      >\n        {children}\n        {glare && !reduced && (\n          <div\n            aria-hidden\n            className=\"pointer-events-none absolute inset-0 transition-opacity duration-200\"\n            style={{\n              opacity: sheen.active ? 1 : 0,\n              background: `radial-gradient(240px circle at ${sheen.x}% ${sheen.y}%, oklch(1 0 0 / 0.14), transparent 70%)`,\n            }}\n          />\n        )}\n      </motion.div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { TiltCard } from \"@/components/motion/tilt-card\";\n\nexport default function Example() {\n  return (\n    <TiltCard maxTilt={10} glare={true} className=\"w-64 p-8\">摄影笔记</TiltCard>\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

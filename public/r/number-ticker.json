@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "type": "registry:component",
+  "title": "Number Ticker",
+  "description": "Spring-interpolated tabular number counter for dashboards and KPI cards.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/number-ticker.tsx",
+      "target": "components/motion/number-ticker.tsx",
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { useMotionValue, useSpring } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nexport interface NumberTickerProps {\n  value: number;\n  decimals?: number;\n  prefix?: string;\n  suffix?: string;\n  stiffness?: number;\n  damping?: number;\n  className?: string;\n}\n\nexport function NumberTicker({\n  value,\n  decimals = 0,\n  prefix = \"\",\n  suffix = \"\",\n  stiffness = 90,\n  damping = 20,\n  className,\n}: NumberTickerProps) {\n  const reduced = useReducedMotion();\n  const mv = useMotionValue(reduced ? value : 0);\n  const spring = useSpring(mv, { stiffness, damping });\n  const [display, setDisplay] = React.useState(reduced ? value : 0);\n\n  React.useEffect(() => {\n    if (reduced) {\n      setDisplay(value);\n      return;\n    }\n    mv.set(value);\n  }, [value, reduced, mv]);\n\n  React.useEffect(() => {\n    if (reduced) return;\n    return spring.on(\"change\", (latest) => setDisplay(latest));\n  }, [spring, reduced]);\n\n  const formatted = display.toLocaleString(undefined, {\n    minimumFractionDigits: decimals,\n    maximumFractionDigits: decimals,\n  });\n\n  return (\n    <span className={cn(\"font-mono tabular-nums\", className)}>\n      {prefix}\n      {formatted}\n      {suffix}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { NumberTicker } from \"@/components/motion/number-ticker\";\n\nexport default function Example() {\n  return (\n    <NumberTicker value={14820} decimals={0} />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

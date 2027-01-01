@@ -1,0 +1,332 @@
+/*
+ * Kiln base stylesheet (Tailwind CSS v4).
+ *
+ *   @import "tailwindcss";
+ *   @import "./strata.css";
+ *   @import "./theme.css";   <- exported from the Studio, or a built-in theme
+ *
+ * Token values live in theme files as CSS variables. This file:
+ *  - registers the token namespaces with Tailwind (so `bg-surface`, `text-fg-muted`,
+ *    `rounded-lg`, `shadow-md`, `font-display`, `ease-standard` … exist),
+ *  - disables Tailwind's default color palette (use tokens, not `blue-500`),
+ *  - recomputes derived colors inside every theme scope,
+ *  - adds a few semantic utilities: edge, heading, eyebrow, material, transition-ui, focus-ring.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *, [data-mode="dark"], [data-mode="dark"] *));
+
+@theme {
+  --color-*: initial;
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Defaults (Paper, light). Themes override these per scope. */
+  --color-bg: oklch(0.975 0.008 85);
+  --color-surface: oklch(0.992 0.005 85);
+  --color-surface-2: oklch(0.952 0.01 82);
+  --color-overlay: oklch(0.995 0.004 85);
+  --color-fg: oklch(0.22 0.014 60);
+  --color-fg-muted: oklch(0.44 0.014 60);
+  --color-fg-subtle: oklch(0.6 0.012 65);
+  --color-border: oklch(0.895 0.012 80);
+  --color-border-strong: oklch(0.8 0.016 75);
+  --color-accent: oklch(0.56 0.175 35);
+  --color-accent-fg: oklch(0.99 0.005 85);
+  --color-accent-ink: var(--color-accent);
+  --color-accent-2: oklch(0.5 0.08 250);
+  --color-success: oklch(0.55 0.12 150);
+  --color-warning: oklch(0.7 0.14 75);
+  --color-danger: oklch(0.55 0.2 25);
+  --color-info: oklch(0.55 0.11 245);
+  --color-scrim: oklch(0.25 0.02 60 / 0.35);
+
+  /* Derived — recomputed per scope below. */
+  --color-accent-hover: color-mix(in oklch, var(--color-accent), var(--color-fg) 14%);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 14%, transparent);
+  --color-success-soft: color-mix(in oklch, var(--color-success) 14%, transparent);
+  --color-warning-soft: color-mix(in oklch, var(--color-warning) 16%, transparent);
+  --color-danger-soft: color-mix(in oklch, var(--color-danger) 13%, transparent);
+  --color-info-soft: color-mix(in oklch, var(--color-info) 14%, transparent);
+  --color-hover: color-mix(in oklch, var(--color-fg) 6%, transparent);
+  --color-active: color-mix(in oklch, var(--color-fg) 10%, transparent);
+  --color-ring: color-mix(in oklch, var(--color-accent) 70%, transparent);
+  --color-chart-1: var(--color-accent);
+  --color-chart-2: var(--color-accent-2);
+  --color-chart-3: var(--color-info);
+  --color-chart-4: var(--color-success);
+  --color-chart-5: var(--color-warning);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --text-2xs: 0.65625rem;
+  --text-2xs--line-height: 1.4;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 11px;
+  --radius-2xl: 16px;
+
+  --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-shimmer: strata-shimmer 1.6s linear infinite;
+  --animate-fade-in: strata-fade-in var(--duration-base) var(--ease-out) both;
+  --animate-fade-out: strata-fade-out var(--duration-fast) var(--ease-standard) both;
+  --animate-rise-in: strata-rise-in var(--duration-slow) var(--ease-out) both;
+  --animate-rise-out: strata-rise-out var(--duration-fast) var(--ease-standard) both;
+  --animate-slide-in-right: strata-slide-in-right var(--duration-base) var(--ease-out) both;
+  --animate-slide-out-right: strata-slide-out-right var(--duration-fast) var(--ease-standard) both;
+  --animate-slide-in-left: strata-slide-in-left var(--duration-base) var(--ease-out) both;
+  --animate-slide-out-left: strata-slide-out-left var(--duration-fast) var(--ease-standard) both;
+  --animate-slide-in-bottom: strata-slide-in-bottom var(--duration-base) var(--ease-out) both;
+  --animate-slide-out-bottom: strata-slide-out-bottom var(--duration-fast) var(--ease-standard) both;
+  --animate-btn-shimmer: strata-btn-shimmer 2.8s ease-in-out infinite;
+  --animate-beam: strata-beam 3.2s linear infinite;
+
+  @keyframes strata-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+  @keyframes strata-fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes strata-fade-out {
+    to { opacity: 0; }
+  }
+  @keyframes strata-rise-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes strata-rise-out {
+    to { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes strata-slide-in-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes strata-slide-out-right {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes strata-slide-in-left {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes strata-slide-out-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
+  @keyframes strata-slide-in-bottom {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes strata-slide-out-bottom {
+    from { transform: translateY(0); }
+    to { transform: translateY(100%); }
+  }
+  @keyframes strata-btn-shimmer {
+    0% { transform: translateX(-140%) skewX(-20deg); }
+    100% { transform: translateX(280%) skewX(-20deg); }
+  }
+  @keyframes strata-beam {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* Shadows resolve per scope so dark mode / themes can swap them. */
+@theme inline {
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-xl: var(--elevation-xl);
+  --shadow-inset: var(--elevation-inset);
+}
+
+@layer base {
+  :root {
+    --border-width: 1px;
+    --material-alpha: 1;
+    --material-blur: 0px;
+    --noise-opacity: 0;
+    --duration-fast: 130ms;
+    --duration-base: 220ms;
+    --duration-slow: 400ms;
+    --font-weight-body: 400;
+    --font-weight-display: 500;
+    --tracking-display: -0.02em;
+    --tracking-label: 0.06em;
+    --display-case: none;
+    --label-case: uppercase;
+    --leading-body: 1.55;
+    --elevation-xs: 0 1px 2px oklch(0.2 0.02 260 / 0.05);
+    --elevation-sm: 0 1px 2px oklch(0.2 0.02 260 / 0.06), 0 2px 6px -2px oklch(0.2 0.02 260 / 0.08);
+    --elevation-md: 0 2px 4px -1px oklch(0.2 0.02 260 / 0.06), 0 8px 20px -6px oklch(0.2 0.02 260 / 0.12);
+    --elevation-lg: 0 4px 8px -2px oklch(0.2 0.02 260 / 0.06), 0 20px 40px -12px oklch(0.2 0.02 260 / 0.18);
+    --elevation-xl: 0 8px 16px -4px oklch(0.2 0.02 260 / 0.08), 0 36px 72px -20px oklch(0.2 0.02 260 / 0.28);
+    --elevation-inset: inset 0 1px 3px oklch(0.2 0.02 260 / 0.08);
+  }
+
+  /* Re-derive mixed colors in every theme scope so nested themes stay correct. */
+  :root,
+  [data-theme],
+  [data-mode] {
+    --color-accent-hover: color-mix(in oklch, var(--color-accent), var(--color-fg) 14%);
+    --color-accent-soft: color-mix(in oklch, var(--color-accent) 14%, transparent);
+    --color-success-soft: color-mix(in oklch, var(--color-success) 14%, transparent);
+    --color-warning-soft: color-mix(in oklch, var(--color-warning) 16%, transparent);
+    --color-danger-soft: color-mix(in oklch, var(--color-danger) 13%, transparent);
+    --color-info-soft: color-mix(in oklch, var(--color-info) 14%, transparent);
+    --color-hover: color-mix(in oklch, var(--color-fg) 6%, transparent);
+    --color-active: color-mix(in oklch, var(--color-fg) 10%, transparent);
+    --color-ring: color-mix(in oklch, var(--color-accent) 70%, transparent);
+    --color-chart-1: var(--color-accent);
+    --color-chart-2: var(--color-accent-2);
+    --color-chart-3: var(--color-info);
+    --color-chart-4: var(--color-success);
+    --color-chart-5: var(--color-warning);
+  }
+
+  [data-theme] {
+    color: var(--color-fg);
+    background-color: var(--color-bg);
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-body);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklch, var(--color-accent) 30%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root,
+    [data-theme] {
+      --duration-fast: 0ms;
+      --duration-base: 0ms;
+      --duration-slow: 0ms;
+    }
+  }
+}
+
+/* Themed stroke whose width follows --border-width. */
+@utility edge {
+  border-style: solid;
+  border-width: var(--border-width);
+}
+@utility edge-t {
+  border-top-style: solid;
+  border-top-width: var(--border-width);
+}
+@utility edge-b {
+  border-bottom-style: solid;
+  border-bottom-width: var(--border-width);
+}
+@utility edge-l {
+  border-left-style: solid;
+  border-left-width: var(--border-width);
+}
+@utility edge-r {
+  border-right-style: solid;
+  border-right-width: var(--border-width);
+}
+@utility edge-x {
+  border-inline-style: solid;
+  border-inline-width: var(--border-width);
+}
+@utility edge-y {
+  border-block-style: solid;
+  border-block-width: var(--border-width);
+}
+
+/* Display typography following the theme. */
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: var(--display-case);
+  text-wrap: balance;
+}
+
+/* Small labels / overlines. */
+@utility eyebrow {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: var(--label-case);
+  color: var(--color-fg-muted);
+}
+
+/* Translucent surfaces that follow the theme's material tokens. */
+@utility material {
+  background-color: color-mix(in oklch, var(--color-surface) calc(var(--material-alpha) * 100%), transparent);
+  backdrop-filter: blur(var(--material-blur)) saturate(1.3);
+  -webkit-backdrop-filter: blur(var(--material-blur)) saturate(1.3);
+}
+@utility material-overlay {
+  background-color: color-mix(
+    in oklch,
+    var(--color-overlay) calc(min(1, var(--material-alpha) + 0.25) * 100%),
+    transparent
+  );
+  backdrop-filter: blur(calc(var(--material-blur) + 8px)) saturate(1.4);
+  -webkit-backdrop-filter: blur(calc(var(--material-blur) + 8px)) saturate(1.4);
+}
+
+/* Standard UI transition using theme motion tokens. */
+@utility transition-ui {
+  transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, transform, translate,
+    scale, filter;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+/* Physical press feedback that matches the theme (sink into hard shadow, flip bevel, squish…). */
+@utility pressable {
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    translate: var(--press-translate, 0 0.5px);
+    scale: var(--press-scale, 0.98);
+    box-shadow: var(--press-shadow, none);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Film grain overlay driven by --noise-opacity. Add to a positioned container. */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: calc(var(--noise-opacity) * 0.5);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}

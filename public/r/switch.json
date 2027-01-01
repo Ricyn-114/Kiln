@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "Binary toggle switch for immediate on/off preferences in settings and toolbars.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "utils",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/switch.tsx",
+      "target": "components/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\nimport { Switch as RadixSwitch } from \"radix-ui\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface SwitchProps extends React.ComponentPropsWithoutRef<typeof RadixSwitch.Root> {\n  size?: \"sm\" | \"md\";\n}\n\nexport const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(function Switch(\n  { className, size = \"md\", ...props },\n  ref,\n) {\n  const sm = size === \"sm\";\n  return (\n    <RadixSwitch.Root\n      ref={ref}\n      data-slot=\"switch\"\n      className={cn(\n        \"edge peer inline-flex shrink-0 cursor-pointer items-center rounded-full transition-ui focus-ring\",\n        \"border-border-strong bg-surface-2 data-[state=checked]:border-transparent data-[state=checked]:bg-accent\",\n        \"disabled:cursor-not-allowed disabled:opacity-50\",\n        sm ? \"h-5 w-9 p-0.5\" : \"h-6 w-11 p-0.5\",\n        className,\n      )}\n      {...props}\n    >\n      <RadixSwitch.Thumb\n        className={cn(\n          \"pointer-events-none block rounded-full bg-white shadow-xs transition-transform duration-(--duration-fast) ease-standard\",\n          sm\n            ? \"size-3.5 translate-x-0 data-[state=checked]:translate-x-4\"\n            : \"size-4.5 translate-x-0 data-[state=checked]:translate-x-5\",\n        )}\n      />\n    </RadixSwitch.Root>\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { Switch } from \"@/components/ui/switch\";\n\nexport default function Example() {\n  return (\n    <Switch size={\"md\"} disabled={false} defaultChecked aria-label=\"自动保存\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Radix UI",
+        "url": "https://www.radix-ui.com/primitives",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee",
+  "type": "registry:component",
+  "title": "Marquee",
+  "description": "Seamless infinite ticker strip with edge fade mask and pause-on-hover.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/marquee.tsx",
+      "target": "components/motion/marquee.tsx",
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nexport interface MarqueeProps {\n  children: React.ReactNode;\n  speed?: number;\n  reverse?: boolean;\n  pauseOnHover?: boolean;\n  className?: string;\n}\n\nexport function Marquee({\n  children,\n  speed = 24,\n  reverse = false,\n  pauseOnHover = true,\n  className,\n}: MarqueeProps) {\n  const reduced = useReducedMotion();\n  return (\n    <div\n      data-slot=\"marquee\"\n      className={cn(\n        \"group relative flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]\",\n        className,\n      )}\n    >\n      <style>{`\n        @keyframes strata-marquee {\n          from { transform: translateX(0); }\n          to { transform: translateX(-50%); }\n        }\n      `}</style>\n      <div\n        className={cn(\"flex shrink-0 gap-4\", pauseOnHover && \"group-hover:[animation-play-state:paused]\")}\n        style={{\n          animation: reduced\n            ? undefined\n            : `strata-marquee ${speed}s linear infinite ${reverse ? \"reverse\" : \"normal\"}`,\n        }}\n      >\n        <div className=\"flex shrink-0 items-center gap-4\">{children}</div>\n        <div aria-hidden className=\"flex shrink-0 items-center gap-4\">\n          {children}\n        </div>\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { Marquee } from \"@/components/motion/marquee\";\n\nexport default function Example() {\n  return (\n    <Marquee speed={22} reverse={false} pauseOnHover={true}>\n      {[\"Hangzhou\", \"Chengdu\", \"Kunming\", \"Wuhan\"].map(city => <span key={city}>{city}</span>)}\n    </Marquee>\n  );\n}\n",
+    "assets": [],
+    "credits": []
+  }
+}

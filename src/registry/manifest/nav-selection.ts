@@ -1,0 +1,78 @@
+import type { Piece } from "./pieces";
+
+export const navSelection: Piece[] = [
+  {
+    name:"courier-sidebar", component:"CourierSidebar", category:"Navigation",
+    title:"Courier Sidebar", zh:"邮箱侧边栏",
+    description:"Collapse the mailbox rail, star a message and find it in Starred.",
+    descriptionZh:"折叠侧栏后仍可切换信箱。打开信件更新未读数，点星标把信件收进星标箱。",
+    hint:"折叠侧栏或标星", hintEn:"Collapse or star mail",
+    tags:["新到","new arrivals","侧栏","收件箱","邮件","折叠","sidebar","inbox","mail"],
+    assets:[], dependencies:["lucide-react"],
+    credits:[{ name:"shadcn/ui · Sidebar", url:"https://ui.shadcn.com/docs/components/base/sidebar", relation:"inspired", license:"Reference" }],
+    controls:[{ name:"title", type:"text", default:"Courier" }],
+    props:[
+      { name:"title", type:"string", description:"侧栏顶部名称" },
+      { name:"messages", type:"CourierLetter[]", description:"信件 ID、发件人、主题、时间、正文、所属信箱、未读与星标状态" },
+      { name:"onNavigate", type:"(folder: 'inbox' | 'starred' | 'sent' | 'archive') => void", description:"用户切换信箱" },
+      { name:"onOpen", type:"(id: string) => void", description:"打开信件并标为已读" },
+      { name:"onStar", type:"(id: string, starred: boolean) => void", description:"切换星标后传出信件 ID 与新状态" },
+      { name:"onCollapse", type:"(collapsed: boolean) => void", description:"切换侧栏宽度" },
+    ],
+  },
+  {
+    name:"trail-tabs", component:"TrailTabs", category:"Navigation",
+    title:"Trail Tabs", zh:"运动路线标签栏",
+    description:"Switch activities with the arrow keys. Each active icon expands as the route draws.",
+    descriptionZh:"点击图标或按左右键切换运动记录。选中项展开名称，地图重新描绘路线并更新里程和用时。",
+    hint:"切换运动路线", hintEn:"Switch activities",
+    tags:["新到","new arrivals","标签页","伸缩","图标","路线","运动","tabs","expandable","activity","route"],
+    assets:[], dependencies:["lucide-react"],
+    credits:[{ name:"Blacknest · Expandable Tabs", url:"https://blacknest.dev/motion/c/navigation/expandable-tabs", relation:"inspired", license:"Reference" }],
+    controls:[{ name:"initialIndex", type:"number", min:0, max:4, step:1, default:0 }],
+    props:[
+      { name:"initialIndex", type:"number", description:"初始运动记录，从 0 开始" },
+      { name:"records", type:"TrailRecord[]", description:"传入标签、Lucide 图标、地名、里程、用时和 200 × 200 坐标系内的 SVG 路径" },
+      { name:"onChange", type:"(index: number, record: TrailRecord) => void", description:"切换后传出索引和完整记录" },
+    ],
+  },
+  {
+    name:"foundry-menu", component:"FoundryMenu", category:"Navigation",
+    title:"Foundry Menu", zh:"字库下拉菜单",
+    description:"Browse font families across three categories, preview glyphs and open the selected specimen.",
+    descriptionZh:"悬停切换字体分类，移动到字体名预览字形。点选放大，点击字样换一组字符。",
+    hint:"划过字体名", hintEn:"Hover a family",
+    tags:["新到","new arrivals","多栏菜单","下拉导航","分类","字体","mega menu","dropdown","font"],
+    assets:[], dependencies:["lucide-react"],
+    credits:[
+      { name:"Radix · Navigation Menu", url:"https://www.radix-ui.com/primitives/docs/components/navigation-menu", relation:"inspired", license:"Reference" },
+      { name:"Grilli Type · Font collections", url:"https://www.grillitype.com/", relation:"inspired", license:"Reference" },
+    ],
+    controls:[{ name:"accent", type:"color", default:"#ff663c" }],
+    props:[
+      { name:"accent", type:"string", description:"字体预览区底色" },
+      { name:"sections", type:"FoundrySection[]", description:"每组传入分类标题和字体列表，每款字体包含名称、CSS 字体族和设计者" },
+      { name:"onSelect", type:"(face: FoundryFace) => void", description:"确认选择时传出字体信息，悬停仅预览" },
+    ],
+  },
+  {
+    name:"metro-strip", component:"MetroStrip", category:"Navigation",
+    title:"Metro Strip", zh:"地铁站点导航",
+    description:"Drag the line, pick a stop or use arrow keys to inspect its connections.",
+    descriptionZh:"拖动线路吸附到最近一站，也可以点击站名或按左右键跳站。站号和换乘线路同步更新。",
+    hint:"拖动线路或点站名", hintEn:"Drag the line",
+    tags:["新到","new arrivals","拖动","站点","地铁","站牌","步骤","滑动","metro","stepper","rail","drag"],
+    assets:[], dependencies:["lucide-react"],
+    credits:[{ name:"Tokyo Metro · Station numbering", url:"https://www.tokyometro.jp/en/subwaymap/index.html", relation:"inspired", license:"Reference" }],
+    controls:[
+      { name:"title", type:"text", default:"Marine Line" },
+      { name:"initialIndex", type:"number", min:0, max:7, step:1, default:3 },
+    ],
+    props:[
+      { name:"title", type:"string", description:"线路名称" },
+      { name:"initialIndex", type:"number", description:"初始站点，从 0 开始" },
+      { name:"stations", type:"MetroStation[]", description:"按行驶顺序传入站名、站号和可选的换乘线路名称与颜色" },
+      { name:"onSelect", type:"(station: MetroStation, index: number) => void", description:"选定站点后传出该站信息和序号" },
+    ],
+  },
+];

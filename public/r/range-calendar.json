@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "range-calendar",
+  "type": "registry:ui",
+  "title": "Date range",
+  "description": "Choose two dates across months with a configurable earliest day.",
+  "dependencies": [
+    "react-day-picker@9.11.1",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/collection/range-calendar.tsx",
+      "target": "components/ui/range-calendar.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DayPicker, type DateRange } from \"react-day-picker\";\nimport { zhCN } from \"react-day-picker/locale\";\nimport { RotateCcw } from \"lucide-react\";\n\nexport interface RangeCalendarProps {\n  initial?: DateRange | null;\n  onChange?: (range: DateRange | undefined) => void;\n  mondayFirst?: boolean;\n  lang?: string;\n  earliest?: Date;\n}\n\nexport function RangeCalendar({ initial, earliest, mondayFirst = true, onChange, lang = \"zh\" }: RangeCalendarProps) {\n  const zh = lang === \"zh\";\n  const [value, setValue] = React.useState<DateRange | undefined>(() => {\n    if (initial !== undefined || earliest) return initial ?? undefined;\n    const now = new Date();\n    const day = (d: number) => new Date(now.getFullYear(), now.getMonth(), d);\n    return { from: day(11), to: day(15) };\n  });\n  const [month, setMonth] = React.useState(() => value?.from ?? earliest ?? new Date());\n  const update = (next: DateRange | undefined) => { setValue(next); onChange?.(next); };\n  const fmt = (date: Date) => date.toLocaleDateString(zh ? \"zh-CN\" : \"en\", {month:\"short\", day:\"numeric\"});\n  const summary = !value?.from ? (zh ? \"选择开始日期\" : \"Pick a start date\")\n    : fmt(value.from) + \" – \" + (value.to ? fmt(value.to) : zh ? \"选择结束日期\" : \"Pick end date\");\n  return <div className=\"st-dates\">\n    <style>{`\n      .st-dates { width:100%; aspect-ratio:1.5; height:100%; container-type:inline-size; background:#eceef2; display:grid; place-items:center; font:500 14px/1.3 \"Inter Variable\",\"Kiln SC\",sans-serif; color:#21252a; font-variant-numeric:tabular-nums; }\n      .st-date-card { background:white; width:67cqw; font-size:1cqw; box-shadow:0 .2em .55em #13181e12,0 2.6em 5em -2.2em #13181e32; border-radius:4em; padding:2.3em 3.8em; box-sizing:border-box; }\n      .st-dates button { display:grid; align-items:center; justify-items:center; border:0; border-radius:1.9em; background:none; color:inherit; padding:0; cursor:pointer; font:inherit; }\n      .st-dates button:disabled { opacity:.24; cursor:default; }\n      .st-date-card .rdp-root { position:relative; }\n      .st-dates .rdp-month_caption { height:6.6em; display:flex; align-items:center; padding-left:1.6em; }\n      .st-dates .rdp-caption_label { font-size:3.95em; font-weight:630; letter-spacing:-.03em; }\n      .st-dates .rdp-nav { position:absolute; right:0; top:0; display:flex; align-items:center; gap:1em; }\n      .st-dates .rdp-nav button { width:6.5em; height:6.5em; }\n      .st-dates .rdp-nav button svg { width:3.3em; height:3.3em; fill:#434855; }\n      .st-dates .rdp-month_grid { width:100%; margin:1em 0; font-size:inherit; table-layout:fixed; border-spacing:0 .3em; border-collapse:separate; }\n      .st-dates .rdp-weekday { height:1.9em; font-size:2.75em; font-weight:500; color:#767b86; text-align:center; }\n      .st-dates .rdp-day { padding:0; text-align:center; height:5.55em; }\n      .st-dates .rdp-day_button { font-size:3.15em; width:100%; height:100%; border-radius:.5em; }\n      .st-dates button:not(:disabled):hover { background:#eaeef6; }\n      .st-dates .rdp-outside { color:#a5a9b1; }\n      .st-dates .rdp-today .rdp-day_button { text-decoration:underline; text-underline-offset:.18em; }\n      .st-dates .rdp-range_middle { background:#e1e7fd; color:#22387d; }\n      .st-dates .rdp-range_start { background:linear-gradient(to right,transparent 50%,#e1e7fd 50%); }\n      .st-dates .rdp-range_end { background:linear-gradient(to left,transparent 50%,#e1e7fd 50%); }\n      .st-dates .rdp-range_start.rdp-range_end { background:none; }\n      .st-dates :is(.rdp-range_start,.rdp-range_end) button:not(:disabled) { background:#3654c7; color:white; }\n      .st-dates footer { display:flex; align-items:center; gap:1.6em; margin:1.3em 1.2em 0; padding-top:1.2em; border-top:1px solid #e7e8ec; }\n      .st-dates footer span { font-size:3.05em; font-weight:550; }\n      .st-dates footer button { margin-left:auto; width:4.9em; height:4.9em; }\n      .st-dates footer svg { width:3.75em; height:3.75em; }\n    `}</style>\n    <div className=\"st-date-card\">\n      <DayPicker mode=\"range\" locale={zh ? zhCN : undefined} selected={value}\n        month={month} onMonthChange={setMonth} weekStartsOn={mondayFirst ? 1 : 0} showOutsideDays fixedWeeks\n        disabled={earliest ? {before:earliest} : undefined}\n        onSelect={(range, day) => update(value?.to ? { from:day, to:undefined } : range)} />\n      <footer>\n        <span role=\"status\">{summary}</span>\n        <button type=\"button\" aria-label={zh ? \"清空日期\" : \"Clear dates\"} disabled={!value}\n          onClick={() => update(undefined)}><RotateCcw /></button>\n      </footer>\n    </div>\n  </div>;\n}\n\nexport default RangeCalendar;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { RangeCalendar } from \"@/components/ui/range-calendar\";\n\nexport default function Example() {\n  return (\n    <RangeCalendar mondayFirst={true} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "React DayPicker",
+        "url": "https://github.com/gpbl/react-day-picker",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

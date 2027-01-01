@@ -1,0 +1,29 @@
+# Kiln Design System
+
+> Kiln includes 10 themes with light and dark modes, 27 UI components, 5 backgrounds, 10 motion primitives, and 2 full app templates.
+
+## Machine-Readable Endpoints
+
+- [Registry](/r/registry.json)
+- [AI catalog](/r/ai-index.json)
+- Individual items are listed at `/r/<name>.json`.
+
+## Built-in Themes
+
+- **Paper** (`paper`): Editorial calm, ink on warm stock. — [DESIGN.md](/r/themes/paper.DESIGN.md) | [CSS](/r/themes/paper.css) | [Tokens](/r/themes/paper.tokens.json)
+- **Graphite** (`graphite`): Dense, precise, built for power users. — [DESIGN.md](/r/themes/graphite.DESIGN.md) | [CSS](/r/themes/graphite.css) | [Tokens](/r/themes/graphite.tokens.json)
+- **Aurora Glass** (`aurora`): Translucent layers over living color. — [DESIGN.md](/r/themes/aurora.DESIGN.md) | [CSS](/r/themes/aurora.css) | [Tokens](/r/themes/aurora.tokens.json)
+- **Swiss** (`swiss`): Grid, rule, red. Nothing extra. — [DESIGN.md](/r/themes/swiss.DESIGN.md) | [CSS](/r/themes/swiss.css) | [Tokens](/r/themes/swiss.tokens.json)
+- **Brutal** (`brutal`): Thick lines, hard shadows, no apologies. — [DESIGN.md](/r/themes/brutal.DESIGN.md) | [CSS](/r/themes/brutal.css) | [Tokens](/r/themes/brutal.tokens.json)
+- **Terminal** (`terminal`): Phosphor on black, monospace all the way down. — [DESIGN.md](/r/themes/terminal.DESIGN.md) | [CSS](/r/themes/terminal.css) | [Tokens](/r/themes/terminal.tokens.json)
+- **Noir** (`noir`): Ivory serif on velvet black, quietly expensive. — [DESIGN.md](/r/themes/noir.DESIGN.md) | [CSS](/r/themes/noir.css) | [Tokens](/r/themes/noir.tokens.json)
+- **Moss** (`moss`): Organic, unhurried, a little bit outdoors. — [DESIGN.md](/r/themes/moss.DESIGN.md) | [CSS](/r/themes/moss.css) | [Tokens](/r/themes/moss.tokens.json)
+- **Clay** (`clay`): Soft, squishy, friendly to touch. — [DESIGN.md](/r/themes/clay.DESIGN.md) | [CSS](/r/themes/clay.css) | [Tokens](/r/themes/clay.tokens.json)
+- **Platinum** (`retro`): A late-90s desktop, lovingly remastered. — [DESIGN.md](/r/themes/retro.DESIGN.md) | [CSS](/r/themes/retro.css) | [Tokens](/r/themes/retro.tokens.json)
+
+## Rules for Coding Agents
+
+1. Read the selected theme’s `DESIGN.md` before editing UI. Use its CSS alongside the base styles provided by `/r/strata-css.json`.
+2. Always use semantic Tailwind v4 token utilities (`bg-bg`, `bg-surface`, `text-fg`, `border-border`, `bg-accent`, `edge`, `heading`, `eyebrow`, `material`, `transition-ui`, `focus-ring`).
+3. Standalone pieces own their palettes. Pass your own data using their props. Use theme tokens for shared UI.
+4. For manual installation, follow registryDependencies recursively in `/r/<name>.json`. The gallery can export your selection as a runnable Vite Starter Kit with a file map in `selection.json`.

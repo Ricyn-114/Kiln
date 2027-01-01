@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "./library.css";
+@import "./catalog.css";
+@import "../../registry/strata/styles/strata.css";
+@import "./desktop.css";
+@import "./finder.css";
+
+/* ---------------------------------------------------------------------------
+ * Site-only styles. Registry code must not rely on anything below.
+ * ------------------------------------------------------------------------- */
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+  }
+  html[data-reduce-motion="true"] {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+  html[data-reduce-motion="true"] *,
+  html[data-reduce-motion="true"] *::before,
+  html[data-reduce-motion="true"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Thin, theme-aware scrollbars. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--color-fg) 22%, transparent) transparent;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Checkerboard / dotted backdrops for the preview stage. */
+@utility stage-dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--color-fg) 14%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+@utility stage-checker {
+  background-image: conic-gradient(
+    color-mix(in oklch, var(--color-fg) 6%, transparent) 25%,
+    transparent 0 50%,
+    color-mix(in oklch, var(--color-fg) 6%, transparent) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
+/* Shiki output inherits our tokens. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+[data-mode="dark"] .shiki,
+[data-mode="dark"] .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+.shiki code {
+  counter-reset: line;
+}

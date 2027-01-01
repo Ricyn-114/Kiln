@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-reduced-motion",
+  "type": "registry:hook",
+  "title": "useReducedMotion",
+  "description": "Watches the OS and app preference for reduced animation.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/registry/strata/hooks/use-reduced-motion.ts",
+      "target": "hooks/use-reduced-motion.ts",
+      "type": "registry:hook",
+      "content": "import * as React from \"react\";\n\nconst QUERY = \"(prefers-reduced-motion: reduce)\";\n\nfunction read() {\n  if (typeof window === \"undefined\") return false;\n  return window.matchMedia(QUERY).matches || document.documentElement.dataset.reduceMotion === \"true\";\n}\n\n/**\n * True when the user prefers reduced motion — either via the OS setting or an\n * app-level override (`<html data-reduce-motion=\"true\">`). Re-renders on change.\n */\nexport function useReducedMotion() {\n  const [reduced, setReduced] = React.useState(read);\n  React.useEffect(() => {\n    const mq = window.matchMedia(QUERY);\n    const update = () => setReduced(read());\n    mq.addEventListener(\"change\", update);\n    const mo = new MutationObserver(update);\n    mo.observe(document.documentElement, { attributes: true, attributeFilter: [\"data-reduce-motion\"] });\n    return () => {\n      mq.removeEventListener(\"change\", update);\n      mo.disconnect();\n    };\n  }, []);\n  return reduced;\n}\n"
+    }
+  ],
+  "meta": {
+    "assets": [],
+    "credits": []
+  }
+}

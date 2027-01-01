@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "type-list",
+  "type": "registry:ui",
+  "title": "Type Case",
+  "description": "Edit the specimen and compare typefaces with arrow keys.",
+  "dependencies": [],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/collection/type-list.tsx",
+      "target": "components/ui/type-list.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nconst fonts = [\n  [\"Fraunces\",\"Fraunces Variable\"],[\"Geist\",\"Geist Variable\"],\n  [\"Instrument\",\"Instrument Serif\"],[\"Mono\",\"Geist Mono Variable\"],\n];\n\nexport interface TypeListProps {\n  lang?: string;\n  sample?: string;\n  onChange?: (family:string)=>void;\n}\n\nexport function TypeList({ sample = \"Riviera\", onChange }: TypeListProps) {\n  const [at,select]=React.useState(0);\n  const [text,edit]=React.useState(sample);\n  React.useEffect(()=>edit(sample),[sample]);\n  const pick=(i:number)=>{select(i);onChange?.(fonts[i][1])};\n  const list=React.useRef<HTMLDivElement>(null);\n  return <section className=\"type-list\">\n    <style>{`\n      .type-list { container-type:inline-size; isolation:isolate; position:relative; width:100%; height:100%; aspect-ratio:1.5; overflow:hidden; font:500 1rem/1.2 \"Inter Variable\",sans-serif; }\n      .type-list * { box-sizing:border-box; }\n      .type-list :where(button) { background:none; font:inherit; color:inherit; border:0; padding:0; text-align:inherit; cursor:pointer; }\n.type-list button:focus-visible { outline:2px solid currentColor; outline-offset:-3px; }\n      .type-list { background:#e6dff3; color:#3a214c; }\n      .type-list .type-body { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5cqw; }\n      .type-list input { display:block; width:94%; border:none; padding:0; line-height:1.35; text-align:center; background:none; letter-spacing:-.05em; color:inherit; font-weight:480; }\n      .type-list [role=radiogroup] { display:grid; width:86%; grid-template-columns:1fr 1fr; gap:1.6cqw; }\n      .type-list button { background:#ffffff68; padding:2cqw 3cqw; border-radius:1.6cqw; height:10cqw; display:flex; align-items:center; gap:2cqw; font-size:3.3cqw; transition:background .22s; }\n      .type-list button:hover { background:#ffffffbc; }\n      .type-list button[aria-checked=true] { background:#452653; color:white; }\n      .type-list b { width:8cqw; font-weight:470; font-size:4.6cqw; }\n      @media (prefers-reduced-motion:reduce) { .type-list * { transition:none!important; animation:none!important; } }\n    `}</style>\n    <div className=\"type-body\">\n      <input aria-label=\"Specimen\" spellCheck={false} maxLength={18} value={text} placeholder=\"Aa\"\n        onChange={e=>edit(e.target.value)}\n        style={{fontFamily:fonts[at][1],fontSize:Math.min(19,128/Math.max(text.length,1))+\"cqw\"}}/>\n      <div role=\"radiogroup\" aria-label=\"Typeface\" ref={list} onKeyDown={e=>{\n        const d=[\"ArrowDown\",\"ArrowRight\"].includes(e.key)?1:[\"ArrowUp\",\"ArrowLeft\"].includes(e.key)?-1:0;\n        if(!d)return;\n        e.preventDefault();\n        const next=(at+d+fonts.length)%fonts.length;\n        pick(next);list.current?.querySelectorAll(\"button\")[next]?.focus();\n      }}>\n        {fonts.map(([name,family],i)=><button type=\"button\" key={family} role=\"radio\" aria-checked={i===at}\n          tabIndex={i===at?0:-1} onClick={()=>pick(i)}>\n          <b style={{fontFamily:family}}>Aa</b>{name}\n        </button>)}\n      </div>\n    </div>\n  </section>;\n}\n\nexport default TypeList;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { TypeList } from \"@/components/ui/type-list\";\n\nexport default function Example() {\n  return (\n    <TypeList sample={\"Riviera\"} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "React Bits · Animated List",
+        "url": "https://www.reactbits.dev/components/animated-list",
+        "relation": "inspired",
+        "license": "Reference"
+      }
+    ]
+  }
+}

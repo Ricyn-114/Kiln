@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal",
+  "type": "registry:component",
+  "title": "Text Reveal",
+  "description": "Word-by-word masked baseline slide for editorial headlines.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/text-reveal.tsx",
+      "target": "components/motion/text-reveal.tsx",
+      "type": "registry:component",
+      "content": "import { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nexport interface TextRevealProps {\n  text: string;\n  stagger?: number;\n  duration?: number;\n  className?: string;\n}\n\nexport function TextReveal({ text, stagger = 0.045, duration = 0.45, className }: TextRevealProps) {\n  const reduced = useReducedMotion();\n  const words = text.split(/\\s+/);\n\n  return (\n    <span className={cn(\"inline-flex flex-wrap gap-x-[0.28em] gap-y-1\", className)}>\n      {words.map((word, idx) => (\n        <span key={`${word}-${idx}`} className=\"inline-block overflow-hidden\">\n          <motion.span\n            className=\"inline-block\"\n            initial={reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: \"100%\" }}\n            animate={{ opacity: 1, y: \"0%\" }}\n            transition={{\n              duration: reduced ? 0 : duration,\n              delay: reduced ? 0 : idx * stagger,\n              ease: [0.16, 1, 0.3, 1],\n            }}\n          >\n            {word}\n          </motion.span>\n        </span>\n      ))}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { TextReveal } from \"@/components/motion/text-reveal\";\n\nexport default function Example() {\n  return (\n    <TextReveal text=\"A walk in the mountains\" stagger={0.045} duration={0.45} />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

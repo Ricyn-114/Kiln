@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "layout-tabs",
+  "type": "registry:component",
+  "title": "Sliding Layout Tabs",
+  "description": "Shared-element spring pill indicator (`layoutId`) that glides smoothly between active tabs.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/layout-tabs.tsx",
+      "target": "components/motion/layout-tabs.tsx",
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { motion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nexport interface LayoutTabOption {\n  id: string;\n  label: string;\n}\n\nexport interface LayoutTabsProps {\n  items: LayoutTabOption[];\n  value: string;\n  onChange: (id: string) => void;\n  stiffness?: number;\n  damping?: number;\n  className?: string;\n}\n\nexport function LayoutTabs({\n  items,\n  value,\n  onChange,\n  stiffness = 420,\n  damping = 34,\n  className,\n}: LayoutTabsProps) {\n  const id = React.useId();\n  const reduced = useReducedMotion();\n\n  return (\n    <div\n      role=\"tablist\"\n      onKeyDown={event => {\n        const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button[role=\"tab\"]'));\n        const index = tabs.indexOf(event.target as HTMLButtonElement);\n        if (index < 0) return;\n        let next: number;\n        switch (event.key) {\n          case \"ArrowRight\": next = (index + 1) % tabs.length; break;\n          case \"ArrowLeft\": next = (index + tabs.length - 1) % tabs.length; break;\n          case \"Home\": next = 0; break;\n          case \"End\": next = tabs.length - 1; break;\n          default: return;\n        }\n        event.preventDefault();\n        tabs[next].focus({ preventScroll: true });\n        onChange(items[next].id);\n      }}\n      className={cn(\"edge border-border inline-flex items-center gap-1 rounded-lg bg-surface-2 p-1\", className)}\n    >\n      {items.map((item) => {\n        const active = item.id === value;\n        return (\n          <button\n            key={item.id}\n            role=\"tab\"\n            tabIndex={active ? 0 : -1}\n            type=\"button\"\n            aria-selected={active}\n            onClick={() => onChange(item.id)}\n            className={cn(\n              \"relative cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors focus-ring\",\n              active ? \"text-fg\" : \"text-fg-muted hover:text-fg\",\n            )}\n          >\n            {active && (\n              <motion.span\n                layoutId={`strata-pill-${id}`}\n                transition={reduced ? { duration: 0 } : { type: \"spring\", stiffness, damping }}\n                className=\"edge border-border absolute inset-0 rounded-md bg-surface shadow-xs\"\n              />\n            )}\n            <span className=\"relative z-10\">{item.label}</span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport * as React from \"react\";\nimport { LayoutTabs } from \"@/components/motion/layout-tabs\";\n\nexport default function Example() {\n  const [value, setValue] = React.useState(\"one\");\n  return (\n    <LayoutTabs stiffness={420} damping={34}\n      value={value} onChange={setValue}\n      items={[{ id: \"one\", label: \"Notes\" }, { id: \"two\", label: \"Photos\" }]}\n    />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}

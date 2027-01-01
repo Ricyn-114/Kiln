@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-view",
+  "type": "registry:ui",
+  "title": "Split View",
+  "description": "Resize two panels and switch the split orientation.",
+  "dependencies": [
+    "react-resizable-panels@4.28.2",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/ui/collection/split-view.tsx",
+      "target": "components/ui/split-view.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Group, Panel, Separator } from \"react-resizable-panels\";\nimport { Columns2, Rows2, RotateCcw, GripVertical } from \"lucide-react\";\n\ninterface SplitViewProps {\n  start?: number;\n  left?: React.ReactNode;\n  right?: React.ReactNode;\n  lang?: string;\n  onResize?: (percent:number)=>void;\n}\n\nexport function SplitView({start=38, left, right, lang=\"zh\", onResize}:SplitViewProps) {\n  const [vertical,rotate]=React.useState(false);\n  const [reset,refresh]=React.useReducer(n=>n+1,0);\n  const [percent,resize]=React.useState(start);\n  const min=24;\n  const size=Math.max(min,Math.min(100-min,start));\n  const zh=lang===\"zh\";\n  return <section className=\"sv-split\" data-vertical={vertical}>\n    <style>{`\n      .sv-split { container-type:inline-size; width:100%; height:100%; aspect-ratio:1.5; color:#1b2123; background:#e4e6e6; font:500 15px/1.2 \"Inter Variable\",sans-serif; }\n      .sv-split .sv-wrap { display:flex; flex-direction:column; height:100%; padding:4cqw 4cqw 3cqw; gap:2.6cqw; box-sizing:border-box; }\n      .sv-split .sv-editor { flex:1; overflow:hidden; min-height:0; border-radius:2.2cqw; }\n      .sv-split .sv-side { background:#282b2e; position:relative; height:100%; overflow:hidden; }\n      .sv-split .sv-side b { color:#e5eeed; font:500 8cqw/1 \"Inter Tight Variable\",sans-serif; letter-spacing:-.05em; position:absolute; top:3.5cqw; left:3.5cqw; }\n      .sv-split .sv-main { background:repeating-linear-gradient(125deg,#ed6136 0 2.35cqw,#feb389 2.4cqw 2.86cqw); }\n      .sv-split .sv-main b { color:#211f1e; background:#ffbb99; padding:.4cqw 1.2cqw; left:auto; right:3.5cqw; }\n      .sv-split .sv-grip { position:relative; display:grid; place-items:center; background:#fff; outline:none; }\n      .sv-split[data-vertical=false] .sv-grip { width:1.15cqw; }\n      .sv-split[data-vertical=true] .sv-grip { height:1.15cqw; }\n      .sv-split .sv-grip span { position:absolute; display:grid; place-items:center; background:white; width:6cqw; height:10cqw; border-radius:1.8cqw; box-shadow:0 .4cqw 1.4cqw #0002; z-index:1; transition:scale .2s; }\n      .sv-split .sv-grip:is(:hover,:focus-visible) span { scale:1.16; }\n      .sv-split[data-vertical=true] .sv-grip span { transform:rotate(90deg); }\n      .sv-split svg { width:4.4cqw; height:4.4cqw; stroke-width:1.7; }\n      .sv-split footer { display:flex; gap:1cqw; font-size:3.7cqw; letter-spacing:-.035em; align-items:center; }\n      .sv-split footer strong { font-weight:570; margin-right:auto; }\n      .sv-split button { color:inherit; background:none; border:none; padding:1.2cqw; display:grid; place-items:center; cursor:pointer; border-radius:1.5cqw; }\n      .sv-split button:hover { background:#0001; }\n      .sv-split button[aria-pressed=true] { background:white; }\n      @media(prefers-reduced-motion:reduce){.sv-split .sv-grip span{transition:none}}\n    `}</style>\n    <div className=\"sv-wrap\">\n      <div className=\"sv-editor\">\n        <Group key={[reset,vertical,size].join(\"-\")} orientation={vertical?\"vertical\":\"horizontal\"}>\n          <Panel minSize={min+\"%\"} defaultSize={size+\"%\"} onResize={s=>{\n            const p=Math.round(s.asPercentage);resize(p);onResize?.(p);\n          }}>{left??<div className=\"sv-side\"><b>{percent}%</b></div>}</Panel>\n          <Separator className=\"sv-grip\" aria-label={zh?\"拖动分隔条\":\"Resize panels\"}><span><GripVertical/></span></Separator>\n          <Panel minSize={min+\"%\"} defaultSize={100-size+\"%\"}>{right??<div className=\"sv-side sv-main\"><b>{100-percent}%</b></div>}</Panel>\n        </Group>\n      </div>\n      <footer><strong>Split view</strong>\n        <button type=\"button\" aria-label={zh?\"左右并排\":\"Columns\"} aria-pressed={!vertical} onClick={()=>rotate(false)}><Columns2/></button>\n        <button type=\"button\" aria-label={zh?\"上下排列\":\"Rows\"} aria-pressed={vertical} onClick={()=>rotate(true)}><Rows2/></button>\n        <button type=\"button\" aria-label={zh?\"还原比例\":\"Reset split\"} onClick={refresh}><RotateCcw/></button>\n      </footer>\n    </div>\n  </section>;\n}\nexport default SplitView;\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport { SplitView } from \"@/components/ui/split-view\";\n\nexport default function Example() {\n  return (\n    <SplitView start={38} lang=\"zh\" />\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "React Resizable Panels",
+        "url": "https://github.com/bvaughn/react-resizable-panels",
+        "relation": "uses",
+        "license": "MIT"
+      }
+    ]
+  }
+}

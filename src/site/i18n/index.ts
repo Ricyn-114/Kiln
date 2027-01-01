@@ -1,0 +1,420 @@
+import type { RegistryItem } from "@/registry/manifest";
+import type { ThemeConfig } from "@/registry/strata/lib/tokens";
+import { usePrefs, type Lang } from "@/site/store";
+import { categoryZh, controlLabelZh, itemZh, themeZh } from "./catalog-zh";
+
+export const uiDict = {
+  zh: {
+    nav: {
+      themes: "主题库",
+      studio: "设计工作台",
+      components: "UI 组件",
+      backgrounds: "视觉背景",
+      motion: "交互动效",
+      templates: "页面模板",
+      docs: "使用文档",
+    },
+    header: {
+      searchPlaceholder: "搜索组件、背景、主题…",
+      activeTheme: "当前主题",
+      customize: "去工作台微调 →",
+      switchLight: "切换到浅色模式",
+      switchDark: "切换到暗色模式",
+      reduceMotionOn: "已开启减少动态效果",
+      reduceMotionOff: "减少动态效果",
+      footerTag: "MIT 开源协议 · 面向开发者与 AI Coding",
+      footerDocs: "DESIGN.md 与注册表",
+    },
+    themes: {
+      title: "主题库",
+      nativeMode: "默认",
+      light: "浅色",
+      dark: "暗色",
+      activeBtn: "使用中",
+      applyBtn: "用于预览",
+      openStudio: "在工作台微调",
+    },
+    catalog: {
+      intro: (count: number) => `试用 ${count} 件交互作品，选好主题，把收藏打包成 Vite 项目。`,
+      kindMeta: {
+        ui: {
+          eyebrow: "UI 组件库",
+          title: "常用组件",
+          subtitle: "基于 Design Tokens 和无障碍原语构建，交互状态完整，支持一键复制源码或通过 Registry 安装。",
+        },
+        background: {
+          eyebrow: "背景与视觉效果",
+          title: "背景库",
+          subtitle: "CSS、SVG、Canvas 与 WebGL 动态背景，自动读取当前主题配色，支持实时调参且离屏暂停。",
+        },
+        motion: {
+          eyebrow: "交互动效库",
+          title: "动效与微交互",
+          subtitle: "自然流畅的弹簧反馈、指针互动、列表入场与布局过渡，全部提供可调参数。",
+        },
+        block: {
+          eyebrow: "完整应用场景",
+          title: "页面模板",
+          subtitle: "完全由 Kiln 已有组件和 Token 搭建的真实可交互应用界面，检验主题落地效果。",
+        },
+      },
+      filterPlaceholder: (t: string) => `筛选${t}…`,
+      savedOnly: "只看收藏",
+      empty: "没有符合当前筛选条件的内容。",
+      clearFilters: "清空筛选",
+      paramsCount: (n: number) => `${n} 个可调参数`,
+      inspect: "查看与调试 →",
+      itemsCount: (a: number, b: number) => `${a} / ${b} 项`,
+    },
+    detail: {
+      notFound: "未找到该条目",
+      backCatalog: "← 返回列表",
+      save: "收藏",
+      saved: "已收藏",
+      deps: "依赖：",
+      usageTab: "使用示例",
+      sourceTab: (n: number) => `组件源码 (${n})`,
+      demoTab: "演示代码",
+      apiTitle: "属性说明 (API)",
+      propCol: "属性名",
+      typeCol: "类型",
+      defaultCol: "默认值",
+      descCol: "说明",
+      a11yTitle: "无障碍与键盘支持",
+      creditsTitle: "开源来源与协议",
+      copy: "复制",
+      copied: "已复制",
+      copyFailed: "复制失败，请手动选取",
+      expand: "展开",
+      collapse: "收起",
+      lines: (n: number) => `${n} 行`,
+    },
+    playground: {
+      themeGlobal: (t: string) => `主题：跟随全局 (${t})`,
+      modeGlobal: (m: string) => `模式：${m === "dark" ? "暗色" : "浅色"}`,
+      light: "浅色",
+      dark: "暗色",
+      backdrops: { clean: "纯净", dots: "点阵", checker: "棋盘" },
+      replay: "重放动效",
+      controls: "参数调节",
+      fullscreen: "全屏预览",
+      paramsTitle: "实时参数",
+      reset: "重置默认",
+      loading: "加载预览中…",
+    },
+    studio: {
+      eyebrow: "可视化设计工作台",
+      title: "设计工作台",
+      darkPreview: "预览暗色",
+      lightPreview: "预览浅色",
+      reset: "重置",
+      savePreset: "另存主题",
+      savedApplied: "已保存并应用",
+      copyDesignMd: "复制 DESIGN.md",
+      copiedDesignMd: "已复制 DESIGN.md",
+      exportAll: "导出文件",
+      baseTheme: "基础主题",
+      tabs: { palette: "配色", type: "排版", surface: "外观动效", backdrop: "搭配背景" },
+      keyTokens: (m: string) => `当前配色 (${m === "dark" ? "暗色" : "浅色"})`,
+      quickAccents: "常用配色",
+      colorNames: {
+        accent: "主色",
+        accent2: "辅色",
+        bg: "页面底色",
+        surface: "卡片表面",
+        fg: "主文字色",
+        border: "边框色",
+      },
+      displayFont: "标题字体",
+      sansFont: "正文字体",
+      monoFont: "等宽字体",
+      baseSize: "基础字号",
+      typeScale: "字号比例",
+      displayTracking: "标题字距",
+      density: "空间密度",
+      radius: "基础圆角",
+      borderWidth: "描边宽度",
+      elevationStyle: "阴影风格",
+      shadowStrength: "阴影强度",
+      materialAlpha: "表面不透明度",
+      backdropBlur: "背景模糊度",
+      motionDuration: "动效时长",
+      pairedBg: "搭配背景效果",
+      pairedBgHint: "背景会铺在预览画布底层。若想看毛玻璃效果，可到「表面与动效」里调低不透明度并拉高模糊度。",
+      bgNone: "无背景",
+      exportTitle: (name: string) => `导出「${name}」设计配置`,
+      exportSubtitle: "选择一种格式，可以复制内容或下载文件。",
+      download: (file: string) => `下载 ${file}`,
+      formats: {
+        design: "DESIGN.md 规范",
+        css: "CSS 变量",
+        tailwind: "Tailwind v4",
+        tokens: "Tokens JSON",
+        shadcn: "shadcn 样式",
+      },
+    },
+    search: {
+      placeholder: "搜索组件、背景、动效、主题或页面…",
+      empty: "没有找到匹配项。",
+      pages: "快捷入口",
+      studio: "打开设计工作台",
+      themesGallery: "浏览全部主题",
+      docs: "打开使用文档",
+      toggleMode: (dark: boolean) => (dark ? "切换到浅色模式" : "切换到暗色模式"),
+      switchTheme: "快速切换主题",
+      ui: "UI 组件",
+      bg: "视觉背景",
+      motion: "交互动效",
+      blocks: "完整模板",
+    },
+    docs: {
+      eyebrow: "使用文档",
+      title: "在项目里使用 Kiln 组件",
+      subtitle: "每个源码包都是能独立运行的 React 示例，包含 TypeScript 源码、依赖清单、字体和使用示例。",
+      steps: [
+        { step: "01", title: "先试一试", body: "直接操作卡片，点标题可以调整参数。点代码图标能看到使用示例和源码。" },
+        { step: "02", title: "带走喜欢的组件", body: "详情页下载当前配置。想一起用几件，就用爱心收藏，在收藏页勾选后打包。" },
+        { step: "03", title: "接入自己的项目", body: "解压后运行项目。接入已有页面时，先看 src/examples 里对应的用法。" },
+      ],
+      liveExportTitle: (name: string) => `${name} 的主题文件`,
+      liveExportSub: "在工作台微调后保存主题。标注「保留作品原色」的组件使用自己的配色。",
+      registryTitle: "Kiln 编程助手接入",
+      creditsTitle: "来源和许可",
+      creditsSub: "Kiln 代码采用 MIT 许可。第三方依赖和设计参考见源码包内的 THIRD_PARTY_NOTICES.md。",
+    },
+  },
+  en: {
+    nav: {
+      themes: "Themes",
+      studio: "Studio",
+      components: "Components",
+      backgrounds: "Backgrounds",
+      motion: "Motion",
+      templates: "Templates",
+      docs: "Docs",
+    },
+    header: {
+      searchPlaceholder: "Search…",
+      activeTheme: "Active theme",
+      customize: "Customize →",
+      switchLight: "Switch to light mode",
+      switchDark: "Switch to dark mode",
+      reduceMotionOn: "Reduced motion is ON",
+      reduceMotionOff: "Reduce motion",
+      footerTag: "MIT License · Built for humans & AI agents",
+      footerDocs: "DESIGN.md & Registry",
+    },
+    themes: {
+      title: "Themes",
+      nativeMode: "Default",
+      light: "Light",
+      dark: "Dark",
+      activeBtn: "Active",
+      applyBtn: "Apply theme",
+      openStudio: "Open in Studio",
+    },
+    catalog: {
+      intro: (count: number) => `Try ${count} interactive pieces, choose a theme and export your favorites as a Vite project.`,
+      kindMeta: {
+        ui: {
+          eyebrow: "UI Components",
+          title: "Components",
+          subtitle: "Token-driven, accessible primitives with complete states. Copy the source or install via registry.",
+        },
+        background: {
+          eyebrow: "Visual Atmosphere",
+          title: "Backgrounds",
+          subtitle: "CSS, SVG, Canvas and WebGL backdrops that read active theme colors and pause offscreen.",
+        },
+        motion: {
+          eyebrow: "Interaction & Feel",
+          title: "Motion",
+          subtitle: "Natural springs, tactile feedback, scroll reveals and layout transitions with reduced-motion support.",
+        },
+        block: {
+          eyebrow: "Full Applications",
+          title: "App Templates",
+          subtitle: "Complete, interactive screens assembled strictly from Kiln tokens and components.",
+        },
+      },
+      filterPlaceholder: (t: string) => `Filter ${t.toLowerCase()}…`,
+      savedOnly: "Saved",
+      empty: "No items match your filter.",
+      clearFilters: "Clear filters",
+      paramsCount: (n: number) => `${n} params`,
+      inspect: "Inspect →",
+      itemsCount: (a: number, b: number) => `${a} / ${b} items`,
+    },
+    detail: {
+      notFound: "Item not found",
+      backCatalog: "← Back to catalog",
+      save: "Save",
+      saved: "Saved",
+      deps: "deps:",
+      usageTab: "Usage",
+      sourceTab: (n: number) => `Source (${n})`,
+      demoTab: "Demo",
+      apiTitle: "API",
+      propCol: "Prop",
+      typeCol: "Type",
+      defaultCol: "Default",
+      descCol: "Description",
+      a11yTitle: "Accessibility",
+      creditsTitle: "Credits & License",
+      copy: "Copy",
+      copied: "Copied",
+      copyFailed: "Copy failed. Select the text manually.",
+      expand: "Expand",
+      collapse: "Collapse",
+      lines: (n: number) => `${n} ${n === 1 ? "line" : "lines"}`,
+    },
+    playground: {
+      themeGlobal: (t: string) => `Theme: Global (${t})`,
+      modeGlobal: (m: string) => `Mode: ${m}`,
+      light: "Light",
+      dark: "Dark",
+      backdrops: { clean: "clean", dots: "dots", checker: "checker" },
+      replay: "Replay preview",
+      controls: "Controls",
+      fullscreen: "Open fullscreen preview",
+      paramsTitle: "Parameters",
+      reset: "Reset",
+      loading: "Loading preview…",
+    },
+    studio: {
+      eyebrow: "Visual Workbench",
+      title: "Design Studio",
+      darkPreview: "Dark preview",
+      lightPreview: "Light preview",
+      reset: "Reset",
+      savePreset: "Save Preset",
+      savedApplied: "Saved & Applied",
+      copyDesignMd: "DESIGN.md",
+      copiedDesignMd: "Copied DESIGN.md",
+      exportAll: "Export All",
+      baseTheme: "Base Theme",
+      tabs: { palette: "Colors", type: "Type", surface: "Surface", backdrop: "Backdrop" },
+      keyTokens: (m: string) => `Key Tokens (${m})`,
+      quickAccents: "Quick Accent Presets",
+      colorNames: {
+        accent: "Accent",
+        accent2: "Accent 2",
+        bg: "Background",
+        surface: "Surface",
+        fg: "Foreground",
+        border: "Border",
+      },
+      displayFont: "Display Font",
+      sansFont: "UI / Body Font",
+      monoFont: "Monospace Font",
+      baseSize: "Base Size",
+      typeScale: "Type Scale",
+      displayTracking: "Display Tracking",
+      density: "Density",
+      radius: "Corner Radius",
+      borderWidth: "Border Width",
+      elevationStyle: "Elevation Style",
+      shadowStrength: "Shadow Strength",
+      materialAlpha: "Material Opacity",
+      backdropBlur: "Backdrop Blur",
+      motionDuration: "Motion Duration",
+      pairedBg: "Paired Background",
+      pairedBgHint: "Rendered behind the app canvas. Lower Material Opacity & raise Blur in the Surface tab for frosted glass effects.",
+      bgNone: "None",
+      exportTitle: (name: string) => `Export “${name}”`,
+      exportSubtitle: "Drop into any React + Tailwind v4 repo or hand directly to an AI agent.",
+      download: (file: string) => `Download ${file}`,
+      formats: {
+        design: "DESIGN.md",
+        css: "CSS Variables",
+        tailwind: "Tailwind v4",
+        tokens: "Tokens JSON",
+        shadcn: "shadcn CSS",
+      },
+    },
+    search: {
+      placeholder: "Search components, backgrounds, motion, themes…",
+      empty: "No matching results.",
+      pages: "Pages",
+      studio: "Design Studio",
+      themesGallery: "Themes Gallery",
+      docs: "Usage guide",
+      toggleMode: (dark: boolean) => `Switch to ${dark ? "Light" : "Dark"} mode`,
+      switchTheme: "Switch Theme",
+      ui: "UI Components",
+      bg: "Backgrounds",
+      motion: "Motion",
+      blocks: "Templates",
+    },
+    docs: {
+      eyebrow: "Guide",
+      title: "Use Kiln in your project",
+      subtitle: "Each ZIP is a working React project with TypeScript source, dependencies, fonts and examples.",
+      steps: [
+        { step: "01", title: "Try it", body: "Use a card in the gallery. Open the title to change its settings or the code icon to inspect the example and source." },
+        { step: "02", title: "Take it with you", body: "Download a single configured component or save your favorites and select several to export together." },
+        { step: "03", title: "Make it yours", body: "Unzip the project and start the local server. For an existing app, start with the matching file in src/examples." },
+      ],
+      liveExportTitle: (name: string) => `${name} theme files`,
+      liveExportSub: "Tune and save a theme in Studio. Components marked Original palette keep their own colours.",
+      registryTitle: "Kiln for coding assistants",
+      creditsTitle: "Sources and licenses",
+      creditsSub: "Kiln code is MIT licensed. See THIRD_PARTY_NOTICES.md in the ZIP for dependencies and design references.",
+    },
+  },
+};
+
+export function useI18n() {
+  const lang = usePrefs((s) => s.lang);
+  const setLang = usePrefs((s) => s.setLang);
+  const t = uiDict[lang];
+
+  const themeText = (theme: ThemeConfig) => {
+    if (lang === "en") {
+      return {
+        name: theme.name,
+        tagline: theme.tagline,
+        description: theme.description,
+        principles: theme.principles,
+        tags: theme.tags,
+      };
+    }
+    const baseId = theme.id.replace(/-custom-.*$/, "");
+    const zh = themeZh[theme.id] ?? themeZh[baseId];
+    if (!zh) {
+      return {
+        name: theme.name,
+        tagline: theme.tagline,
+        description: theme.description,
+        principles: theme.principles,
+        tags: theme.tags,
+      };
+    }
+    const isCustom = theme.id !== baseId;
+    return {
+      ...zh,
+      name: isCustom ? `${zh.name} (自定义)` : zh.name,
+    };
+  };
+
+  const itemText = (item: Pick<RegistryItem, "name" | "title" | "description" | "category">) => {
+    if (lang === "en") {
+      return { title: item.title, description: item.description, category: item.category };
+    }
+    const zh = itemZh[item.name];
+    return {
+      title: zh?.title ?? item.title,
+      description: zh?.description ?? item.description,
+      category: categoryZh[item.category] ?? item.category,
+    };
+  };
+
+  const categoryText = (cat: string) => (lang === "zh" ? categoryZh[cat] ?? cat : cat);
+
+  const controlLabel = (name: string, fallback?: string) =>
+    lang === "zh" ? controlLabelZh[name] ?? fallback ?? name : fallback ?? name;
+
+  return { lang, setLang, t, themeText, itemText, categoryText, controlLabel };
+}
+
+export type { Lang };

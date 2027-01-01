@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dock",
+  "type": "registry:component",
+  "title": "Magnification Dock",
+  "description": "Desktop-style floating app dock with smooth pointer proximity magnification.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils",
+    "use-reduced-motion",
+    "strata-css"
+  ],
+  "files": [
+    {
+      "path": "src/registry/strata/motion/dock.tsx",
+      "target": "components/motion/dock.tsx",
+      "type": "registry:component",
+      "content": "import * as React from \"react\";\nimport { motion, useMotionValue, useSpring, useTransform, type MotionValue } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\nimport { useReducedMotion } from \"@/hooks/use-reduced-motion\";\n\nexport interface DockItemDef {\n  id: string;\n  label: string;\n  icon: React.ReactNode;\n  onClick?: () => void;\n}\n\nexport interface DockProps {\n  items: DockItemDef[];\n  magnification?: number;\n  distance?: number;\n  className?: string;\n}\n\nexport function Dock({ items, magnification = 58, distance = 120, className }: DockProps) {\n  const mouseX = useMotionValue(Infinity);\n\n  return (\n    <div\n      onPointerMove={(e) => mouseX.set(e.pageX)}\n      onPointerLeave={() => mouseX.set(Infinity)}\n      className={cn(\n        \"edge border-border-strong material inline-flex h-16 items-end gap-2 rounded-2xl px-3 pb-2.5 shadow-lg\",\n        className,\n      )}\n    >\n      {items.map((item) => (\n        <DockIcon key={item.id} item={item} mouseX={mouseX} magnification={magnification} distance={distance} />\n      ))}\n    </div>\n  );\n}\n\nfunction DockIcon({\n  item,\n  mouseX,\n  magnification,\n  distance,\n}: {\n  item: DockItemDef;\n  mouseX: MotionValue<number>;\n  magnification: number;\n  distance: number;\n}) {\n  const ref = React.useRef<HTMLButtonElement>(null);\n  const reduced = useReducedMotion();\n\n  const dist = useTransform(mouseX, (val) => {\n    const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };\n    return val - bounds.x - bounds.width / 2;\n  });\n\n  const widthSync = useTransform(dist, [-distance, 0, distance], [40, magnification, 40]);\n  const size = useSpring(widthSync, { mass: 0.15, stiffness: 220, damping: 16 });\n\n  return (\n    <motion.button\n      ref={ref}\n      type=\"button\"\n      title={item.label}\n      aria-label={item.label}\n      onClick={item.onClick}\n      style={reduced ? { width: 40, height: 40 } : { width: size, height: size }}\n      className=\"edge border-border grid shrink-0 cursor-pointer place-items-center rounded-xl bg-surface text-fg shadow-xs transition-colors hover:border-border-strong hover:bg-accent-soft hover:text-accent-ink focus-ring\"\n    >\n      <span className=\"[&>svg]:size-5\">{item.icon}</span>\n    </motion.button>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "usage": "\"use client\";\n\nimport * as React from \"react\";\nimport { Dock } from \"@/components/motion/dock\";\n\nexport default function Example() {\n  const [value, setValue] = React.useState(\"Inbox\");\n  return (\n    <div>\n      <p>{value}</p>\n      <Dock magnification={60} distance={120} items={[\"Inbox\", \"Photos\", \"Library\"].map(label => ({\n        id: label, label, icon: <b>{label[0]}</b>, onClick: () => setValue(label),\n      }))} />\n    </div>\n  );\n}\n",
+    "assets": [],
+    "credits": [
+      {
+        "name": "Magic UI",
+        "url": "https://magicui.design",
+        "license": "MIT",
+        "relation": "inspired",
+        "note": "Original clean-room implementation inspired by macOS dock physics."
+      },
+      {
+        "name": "Motion",
+        "url": "https://motion.dev/docs/react",
+        "license": "MIT",
+        "relation": "uses"
+      }
+    ]
+  }
+}
